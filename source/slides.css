@@ -381,7 +381,7 @@ html,body,#viewport,#stage{overflow:visible!important;display:block!important;po
 .speakers .speaker-bio h3{font-size:27px;color:var(--navy);margin:12px 0 8px;line-height:1.28}
 .speakers .speaker-bio h3 span{border-left:2px solid #bfcbd1;margin-left:18px;padding-left:18px;font-weight:500}
 .speakers .speaker-bio p,.speakers .speaker-projects p{font-size:25px;line-height:1.57;color:#344955;text-wrap:pretty}
-.speakers .speaker-bio .speaker-internship{font-size:23px;line-height:1.4;color:var(--navy);font-weight:650;margin-bottom:12px}
+.speakers .speaker-bio .speaker-internship{font-size:23px;line-height:1.4;color:var(--navy);font-weight:650;margin-bottom:8px}
 .speakers .speaker-project-heading{font-size:27px;line-height:1.3;font-weight:750;color:var(--navy);margin-bottom:12px}
 .speakers .speaker-projects{display:grid;flex:1;grid-template-rows:1fr 1.18fr 1.08fr;background:white;border:1px solid #dce3e6;border-radius:16px;padding:0 35px}
 .speakers .speaker-projects article{display:grid;grid-template-columns:424px 1fr;gap:32px;align-items:center}
