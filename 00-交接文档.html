@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nemotron-Cascade · 演示与维护交接文档</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#e8edf0;color:#183143;font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+section{background:white;max-width:210mm;margin:18px auto;padding:14mm 16mm 19mm;position:relative;min-height:297mm;break-after:page}
+section:last-child{break-after:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.04em;color:#507086}
+header{border-top:4px solid #104e73;padding-top:12px}header b{color:#a74515}
+footer{position:absolute;bottom:11mm;left:16mm;right:16mm;padding-top:8px;border-top:1px solid #d7e2e8}
+h1{font-size:32px;line-height:1.25;margin:20px 0 7px;color:#103f60;letter-spacing:-.02em}
+h2{margin:21px 0 7px;font-size:19px;color:#104e73}p{margin:5px 0 8px}a{color:#0d537c;text-underline-offset:3px}strong{color:#104e73}
+.hero{background:#eef5f9;padding:13px 17px;margin:17px 0;border-left:4px solid #eb742f}
+.hero p{margin:3px 0}.hero b{color:#103f60}small{font-size:13px;color:#526a7a}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}td,th{border-bottom:1px solid #dbe5eb;padding:7px 9px;text-align:left;vertical-align:top}th{background:#104e73;color:#fff;font-weight:600}tr:nth-child(even) td{background:#f6f9fa}td:first-child{font-weight:600;color:#104e73;white-space:nowrap}
+code,kbd{font: .92em "SFMono-Regular",Consolas,monospace;color:#11476a}kbd{background:#edf3f6;border:1px solid #d4e2e9;border-radius:4px;padding:1px 5px}
+li{margin:6px 0}ul,ol{padding-left:1.4em;margin:5px 0}li::marker{color:#a74515;font-weight:600}.copy{font-size:14px}.orange{color:#aa4518}
+@media screen and (max-width:720px){section{padding:22px 16px;min-height:0;margin:0 0 10px}footer{position:static;margin-top:24px}h1{font-size:26px}table,td{font-size:13px}td,th{padding:6px 4px}td:first-child{white-space:normal}code,a{overflow-wrap:anywhere}header,footer{flex-wrap:wrap}}
+@media print{body{background:white}section{margin:0;height:297mm}a{text-decoration:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<section>
+<header><b>DARWIN AGENT TEAM</b><span>NEMOTRON-CASCADE　 /　 交接文档</span></header>
+<main>
+<h1>多领域强化学习与小爱语音助手</h1>
+<p>演示指南　·　27 页幻灯片　·　约 25 分钟　·　4 个章节</p>
+<div class="hero"><p><b>先完整解压，再双击 <a href="Nemotron-Cascade.html">Nemotron-Cascade.html</a>。</b></p>
+<p>推荐使用桌面版 Chrome 或 Edge。图片、样式和脚本均已内嵌，单独复制这份 HTML 也能离线演示。点击论文原文链接时需要联网。</p></div>
+<h2>按用途选择文件</h2>
+<table><thead><tr><th>用途</th><th>打开方式</th></tr></thead><tbody>
+<tr><td>现场演示</td><td><a href="Nemotron-Cascade.html">Nemotron-Cascade.html</a> 可交互翻页。浏览器受限时使用同名 <a href="Nemotron-Cascade.pdf">PDF</a>。</td></tr>
+<tr><td>单独读稿</td><td><code>notes/Nemotron-Cascade-25min</code> 提供 <a href="notes/Nemotron-Cascade-25min.html">HTML</a>、<a href="notes/Nemotron-Cascade-25min.pdf">PDF</a> 和 <a href="notes/Nemotron-Cascade-25min.docx">Word</a>。橙色文字为操作提示。</td></tr>
+<tr><td>继续修改</td><td>从 <a href="source/index.html">source/index.html</a> 开始。样式、脚本和图片需要与源码一起保留。</td></tr>
+</tbody></table>
+<h2>演讲节奏与跳转</h2>
+<table><thead><tr><th>起始时间</th><th>页码</th><th>讲解重点</th></tr></thead><tbody>
+<tr><td>00:00</td><td><a href="Nemotron-Cascade.html#slide-1">P01–03</a></td><td>用座椅加热引出问题，介绍两位汇报人和代表项目。</td></tr>
+<tr><td>01:00</td><td><a href="Nemotron-Cascade.html#slide-4">P04–08</a></td><td>能力保留、正迁移与奖励冲突。P05 的六个观点可以点击。</td></tr>
+<tr><td>05:26</td><td><a href="Nemotron-Cascade.html#slide-9">P09–12</a></td><td>训练稳定性、能力修复和错误奖励的影响。</td></tr>
+<tr><td>08:30</td><td><a href="Nemotron-Cascade.html#slide-13">P13–17</a></td><td>三篇论文的训练流程。P14 最后一个标签展示混合比例。</td></tr>
+<tr><td>12:32</td><td><a href="Nemotron-Cascade.html#slide-18">P18–26</a></td><td>小爱的课程学习、数据构造、奖励验证、领域顺序与蒸馏。</td></tr>
+<tr><td>24:18</td><td><a href="Nemotron-Cascade.html#slide-27">P27</a></td><td>总结三步训练方案，回到开场问题。问答时间另计。</td></tr>
+</tbody></table>
+<h2>投屏前先试一次</h2>
+<p class="copy"><kbd>←</kbd> <kbd>→</kbd> 翻页，<kbd>↑</kbd> <kbd>↓</kbd> 切换页内标签。<kbd>O</kbd> 打开目录，<kbd>F</kbd> 全屏，<kbd>N</kbd> 显示或收起讲稿。点击论文图可放大，<kbd>Esc</kbd> 关闭浮层。</p>
+<p class="copy"><strong class="orange">讲稿面板会出现在共享画面里。</strong> 正式演示前按 N 收起，在第二台设备上打开独立讲稿。单文件 HTML 含全部讲稿，发给他人时也会一并提供。</p>
+</main><footer><span>解压后打开 00-交接文档.html 可点击文件名和页码</span><b>01 / 02</b></footer>
+</section>
+<section>
+<header><b>DARWIN AGENT TEAM</b><span>NEMOTRON-CASCADE　 /　 交接文档</span></header>
+<main>
+<h1>修改、导出与复核</h1>
+<p>以 <code>source/index.html</code> 为编辑入口。每次修改后，重新生成需要分发的文件。</p>
+<h2>源码目录</h2>
+<table><thead><tr><th>文件或目录</th><th>修改位置</th></tr></thead><tbody>
+<tr><td>index.html</td><td>按 <code>data-title</code> 搜索单页。每个 <code>section.slide</code> 含正文和 <code>aside</code> 讲稿，讲稿中另有时间与操作提示。</td></tr>
+<tr><td>slides.css / slides.js</td><td>CSS 控制版式与打印。JS 负责翻页、目录、讲稿、页内标签和图片放大。</td></tr>
+<tr><td>media/</td><td>保留背景、团队标志和 <code>paper/</code> 下的论文配图。图片路径相对源码目录，文件名区分大小写。</td></tr>
+<tr><td>README.md</td><td>逐页索引与说明。背景素材记录见 <code>media/illustrations.md</code>。</td></tr>
+</tbody></table>
+<h2>从编辑版更新演示版</h2>
+<ol class="copy">
+<li>先备份。修改正文时同步更新该页的讲稿。增删页面后检查封面链接、P03、P05、各章目录、<code>#slide-N</code> 跳转与讲稿计时。</li>
+<li>打开 <code>source/index.html</code> 预览。若要重新生成单文件版，在解压后的 <code>Nemotron-Cascade</code> 目录运行 <code>python3 source/build_single.py</code>。脚本使用 Python 3.8 及以上版本的标准库，仅打包当前结构的 CSS、JS 和本地图片。</li>
+<li>检查生成的 <code>Nemotron-Cascade.preview.html</code>。确认无误后再用它替换同目录下的 <code>Nemotron-Cascade.html</code>。重复运行会覆盖预览文件。</li>
+<li>按 <kbd>P</kbd> 打印并另存 PDF，开启背景图形，关闭页眉页脚。每页只打印当前选中的标签，备用 PDF 只展示默认标签。导出前先选好要展示的内容。</li>
+</ol>
+<p class="copy"><strong class="orange">讲稿和 PDF 需单独更新。</strong> 重打包不会改动 <code>notes/</code>。文字或顺序变动后，核对独立 HTML、Word 讲稿及页码，重新导出两份 PDF。</p>
+<h2>交付前检查</h2>
+<ul class="copy">
+<li>断网打开单文件版和源码版，检查首尾标志、P10 论文图、P19 标签切换。图片缺失时先确认完整解压，检查 <code>source/media/</code> 相对路径。</li>
+<li>本版共 27 页、30 个页内面板。按 N 确认讲稿跟随翻页，P18 从 12:32 开始，P27 于 25:00 结束，独立讲稿 PDF 共 10 页。</li>
+<li>讲解时注明 P23 的交叉评测方向为假设，P26 把 MOPD 放在最后是小爱的实验设计。引用业务成绩前请替换为实测结果。</li>
+</ul>
+</main><footer><span>保留整包便于后续维护，演示时只需单文件 HTML</span><b>02 / 02</b></footer>
+</section></html>
