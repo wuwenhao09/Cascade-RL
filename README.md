@@ -6,7 +6,7 @@ Darwin Agent Team 的论文研读分享。内容包括 AceReason、Nemotron-Casc
 
 | 文件 | 用途 |
 | --- | --- |
-| [幻灯片源码](source/index.html) | 27 页网页版，保留全部导航和交互 |
+| [幻灯片源码](source/index.html) | 31 页网页版，保留全部导航和交互 |
 | [单文件 HTML](Nemotron-Cascade.html) | 下载后可离线演示 |
 | [幻灯片 PDF](Nemotron-Cascade.pdf) | 阅读和打印 |
 | [25 分钟讲稿](notes/Nemotron-Cascade-25min.html) | 逐页讲稿，另有 [Word](notes/Nemotron-Cascade-25min.docx) 和 [PDF](notes/Nemotron-Cascade-25min.pdf) |

@@ -6,7 +6,7 @@
 <div class="cv-top" style="min-height:89px"><span class="darwin-brand">Darwin Agent Team<img src="media/darwin-agent-team.png" alt="" width="72" height="72"></span></div>
 <div class="cv-main"><h1>Nemotron-Cascade<br><span class="cv-acc">多领域强化学习</span></h1>
 <p class="cv-sub">从通用推理模型到小爱语音助手</p><p class="cv-sum">训练顺序　·　能力迁移　·　工具调用</p></div>
-<div class="cv-stats"><a href="#slide-4"><b>能力迁移</b><span>保留旧能力、正迁移与目标冲突</span></a><a href="#slide-9"><b>训练稳定性</b><span>更新次数、能力修复与判分质量</span></a><a href="#slide-13"><b>训练方法</b><span>任务分组、策略优化与蒸馏</span></a><a href="#slide-18"><b>小爱语音助手</b><span>多领域 SFT、RL 与 MOPD</span></a></div>
+<div class="cv-stats"><a href="#slide-4"><b>混训难点</b><span>数据、验证耗时与训练方式</span></a><a href="#slide-8"><b>Cascade-RL 文章</b><span>三篇论文与四个要点</span></a><a href="#slide-17"><b>训练方法</b><span>任务分组、策略优化与蒸馏</span></a><a href="#slide-22"><b>小爱语音助手</b><span>多领域 SFT、RL 与 MOPD</span></a></div>
 <aside hidden><div class="clockline">00:00 – 00:15　·　15 秒</div><div class="promptline">两句请求之间停一拍</div><p>大家好。请先听两句话。“小爱，打开座椅加热。”“小爱，座椅加热怎么打开？”加上“怎么”，执行请求就变成了咨询。</p></aside>
 </section>
 <section class="slide speakers" data-title="汇报人与代表项目">
@@ -15,18 +15,18 @@
 <div class="speaker-lineup">
 <article class="speaker-bio"><img src="media/wang-xin.png" alt="王忻" width="244" height="268"><div><h2>王忻</h2>
 <h3>清华大学<span>博士三年级</span></h3>
-<p class="speaker-internship"><time datetime="2026-06-04">2026.6.4</time> 至今 · 小爱 Plus 实习</p>
-<p>研究量子机器学习、具身智能与大模型后训练，<br>也关注强化学习和多模态记忆。在 CCF-A 期刊<br>会议上发表多篇论文。</p></div></article>
+<p class="speaker-internship"><time datetime="2026-06-04">2026.6.4</time> 至今 · 小爱 Plus 记忆对话组实习</p>
+<p>研究量子机器学习、具身智能与大模型后训练，<br>也关注强化学习和多模态记忆。一作在 CCF-A<br>期刊会议上发表多篇论文。</p></div></article>
 <article class="speaker-bio"><img src="media/wu-wenhao.png" alt="吴文浩" width="244" height="268"><div><h2>吴文浩</h2>
 <h3>南京大学<span>硕士三年级</span></h3>
-<p class="speaker-internship"><time datetime="2026-06-09">2026.6.9</time> 至今 · 小爱 Plus 实习</p>
-<p>研究元强化学习、大语言模型智能体与后训练、<br>检索增强生成、具身智能和多模态记忆。在 CCF-A 期刊会议上发表多篇论文。</p></div></article>
+<p class="speaker-internship"><time datetime="2026-06-09">2026.6.9</time> 至今 · 小爱 Plus 记忆对话组实习</p>
+<p>研究元强化学习、大语言模型智能体与后训练、<br>检索增强生成、具身智能和多模态记忆。一作在 CCF-A 期刊会议上发表多篇论文。</p></div></article>
 </div>
 <h2 class="speaker-project-heading">实习期间代表项目</h2>
 <div class="speaker-projects">
 <article><div><h2>Car-bench Challenge</h2><h3>IJCAI-ECAI 2026 · 冠军</h3></div>
 <p>车企、基础模型厂商、AI 计算平台与高校共同推动这项赛事，考察车载语音助手在真实场景中的任务执行能力与可靠性。<span class="speaker-cites">比赛由 OpenAI、Anthropic、斯坦福大学等机构赞助。</span></p></article>
-<article><div><h2>HarnessPAI</h2><h3>3 个月内获引 32 次</h3></div>
+<article><div><h2>HarnessPAI</h2><h3>3 个月内获引 35 次</h3></div>
 <p>这套物理 AI 框架适配不同的动作模型和机器人形态。它把基础动作编排成可执行程序，依据执行反馈从失败中提炼可复用技能，无需重训底层动作模型。<span class="speaker-cites">引用来自 NVIDIA、Apple、斯坦福大学等机构的研究团队。</span></p></article>
 <article><div><h2>AdaStep</h2><h3>获得奇绩创坛关注</h3></div>
 <p>长程任务的奖励往往很稀疏。AdaStep 自适应地修正每一步的优势估计，更准确地衡量各个动作对最终结果的贡献，从而提升智能体的任务表现和训练效率。<span class="speaker-cites">团队就论文思路与 CMU 学生探讨交流，项目获得奇绩创坛关注。</span></p></article>
@@ -34,36 +34,127 @@
 <aside hidden><div class="clockline">00:15 – 00:52　·　37 秒</div><div class="promptline">两位汇报人依次自我介绍，再简述实习期间的三个项目</div><p>我是王忻，清华大学博士生，研究量子机器学习、具身智能和大模型后训练。</p><p>我是吴文浩，南京大学硕士生，研究元强化学习和大语言模型智能体。我们都在小爱 Plus 实习。</p><p>实习期间，我们拿到了 Car-bench 挑战赛冠军，做了从失败中积累技能的 HarnessPAI，也用 AdaStep 研究长程任务的信用分配。我们就 AdaStep 与 CMU 学生交流，项目获得了奇绩创坛关注。</p></aside>
 </section>
 <section class="slide agenda-slide" data-title="报告目录">
-<div class="kicker">AGENDA</div><h1 class="title">报告<em>目录</em></h1><div class="agenda"><a href="#slide-4"><span class="ag-no">01</span><div><h3>旧能力能保留多少？</h3><p>从三篇论文的六个观点出发，看顺序训练中的能力保留、正迁移和目标冲突。</p></div><span class="ag-pg">P4–8</span></a>
-<a href="#slide-9"><span class="ag-no">02</span><div><h3>训练稳定性与能力修复</h3><p>重复更新、能力漂移和错误奖励，分别会在训练曲线上留下什么迹象？</p></div><span class="ag-pg">P9–12</span></a>
-<a href="#slide-13"><span class="ag-no">03</span><div><h3>三篇论文的训练方法</h3><p>哪些任务一起练？从 SFT 的工具模板、GRPO 的有效样本，讲到跨域回放与多教师蒸馏。</p></div><span class="ag-pg">P13–17</span></a>
-<a href="#slide-18"><span class="ag-no">04</span><div><h3>小爱多场景混合训练</h3><p>训练数据可以按业务领域或按能力构造。再安排课程、清理冲突样本、验证奖励，确定 RL 顺序和蒸馏方案。</p></div><span class="ag-pg">P18–26</span></a>
+<div class="kicker">AGENDA</div><h1 class="title">报告<em>目录</em></h1><div class="agenda"><a href="#slide-4"><span class="ag-no">01</span><div><h3>为什么多领域混合训练会失败？</h3><p>从三个方面看混训的困难：数据分布和标注、同步验证的等待时间，以及纯 SFT 的学习方式。</p></div><span class="ag-pg">P4–7</span></a>
+<a href="#slide-8"><span class="ag-no">02</span><div><h3>Cascade-RL 文章</h3><p>三篇论文如何采样、处理数据冲突、验证奖励，以及按领域训练和恢复旧能力。</p></div><span class="ag-pg">P8–16</span></a>
+<a href="#slide-17"><span class="ag-no">03</span><div><h3>三篇论文的训练方法</h3><p>哪些任务一起练？从 SFT 的工具模板、GRPO 的有效样本，讲到跨域回放与多教师蒸馏。</p></div><span class="ag-pg">P17–21</span></a>
+<a href="#slide-22"><span class="ag-no">04</span><div><h3>小爱多场景混合训练</h3><p>从 IL mini 的七个业务领域和 IL-chat 的八种交互能力出发，讨论如何混训、逐项评测和恢复退化的能力。</p></div><span class="ag-pg">P22–30</span></a>
 </div>
-<aside hidden><div class="clockline">00:52 – 01:00　·　8 秒</div><div class="promptline">指向第四章</div><p>今天先看英伟达的三篇论文，再回到小爱，讨论多领域训练怎么安排。</p></aside>
+<aside hidden><div class="clockline">00:52 – 01:00　·　8 秒</div><div class="promptline">指向第一节</div><p>先看混训为什么会失败，再看三篇论文怎样安排训练，最后回到小爱。</p></aside>
 </section>
-<section class="slide divider d1" data-title="旧能力能保留多少？">
+<section class="slide divider" data-title="第一节目录 · 为什么多领域混合训练会失败？">
 <div class="dv-left"><div class="dv-no">01</div><div class="dv-of">PART 1 / 4</div></div>
-<div class="dv-right"><h1>旧能力能保留多少？</h1><p class="dv-q">从三篇论文的六个观点出发，看顺序训练中的能力保留、正迁移和目标冲突。</p><div class="dv-items"><a href="#slide-5"><span class="dv-pg">P5</span><b>六个核心观点</b></a><a href="#slide-6"><span class="dv-pg">P6</span><b>观点一 · 旧能力保留</b></a><a href="#slide-7"><span class="dv-pg">P7</span><b>观点二 · 正迁移</b></a><a href="#slide-8"><span class="dv-pg">P8</span><b>观点三 · 目标冲突</b></a></div></div>
-<aside hidden><div class="clockline">01:00 – 01:12　·　12 秒</div><div class="promptline">直接过渡</div><p>先从最让人担心的一件事开始。模型学完一个新任务，原来会做的事，还能保留多少？</p></aside>
+<div class="dv-right"><h1>为什么多领域混合训练会失败？</h1><p class="dv-q">第一节目录</p>
+<div class="dv-items">
+<a href="#slide-5"><span class="dv-pg">P5</span><b>1. 数据</b></a>
+<a href="#slide-6"><span class="dv-pg">P6</span><b>2. 验证耗时与评分分歧</b></a>
+<a href="#slide-7"><span class="dv-pg">P7</span><b>3. 训练方式</b></a>
+</div></div>
+<aside hidden><div class="clockline">01:00 – 01:06　·　6 秒</div><div class="promptline">按顺序指向三个主题</div><p>先看数据，再看验证耗时，最后看纯 SFT 的训练方式。</p></aside>
 </section>
-<section class="slide topic" data-title="六个核心观点">
-<div class="kicker">1. 迁移与冲突　·　六个核心观点</div>
-<div class="source"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason ↗</a>　<a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade ↗</a>　<a href="https://arxiv.org/pdf/2603.19220" target="_blank" rel="noopener">Cascade 2 ↗</a></div>
-<h1 class="title">多领域强化学习的<em>六个核心观点</em></h1>
-<div class="sub">AceReason 从数学和代码出发，Cascade 扩展到五个阶段，Cascade 2 进一步研究如何恢复训练中退化的能力。</div>
+<section class="slide topic mixing-detail" data-title="数据 · 领域分布与答案冲突">
+<div class="kicker">为什么多领域混合训练会失败？</div><h1 class="title">1. 数据：<em>领域分布与答案冲突</em></h1>
+<div class="body data-blocks"><article class="card"><h3>1.1　领域分布不同，练强 A 可能损失 B</h3>
+<p>车控指令往往只需一次简短的工具调用，重点是选对工具、填准参数。产品问答可能要分步解释，输出更长，重点是说清操作方法。</p>
+<p>假设强化车控后，模型把“座椅加热怎么开？”也当成执行指令。此时车控成功率可能上升，产品问答的误操作也可能增多。 <a href="#slide-28">交叉评测示例 · P28</a></p></article>
+<article class="card"><h3>1.2　相近的 prompt，标注可能互相矛盾</h3>
+<p>用户要求“用一句话告诉我，怎么打开座椅加热？”指令样本鼓励简答。若偏好样本给分步长答更高分，同一请求就给了模型相反的学习信号。 <a href="#slide-25">跨集去重示例 · P25</a></p></article></div>
+<aside hidden><div class="clockline">01:06 – 01:32　·　26 秒</div><div class="promptline">先讲车控与问答需要什么能力，再看同一请求的两种标注</div><p>数据有两层问题。车控常用一条短调用，产品问答要解释步骤。车控练强了，用户只是问“怎么开”，模型也可能直接动手，问答反而退步。再看同一条请求：用户明明要一句话，指令样本奖励简答，偏好标注却更喜欢长答。这时连应该学哪个答案都不一致。</p></aside>
+</section>
+<section class="slide topic mixing-detail" data-title="验证耗时与评分分歧">
+<div class="kicker">为什么多领域混合训练会失败？</div><div class="source"><a href="#slide-18">AceReason 验证成本 · P18</a></div>
+<h1 class="title">2. 验证：<em>耗时有快慢，评分也会有分歧</em></h1>
+<div class="body data-blocks"><article class="card"><h3>2.1　同步 batch 要等最慢的验证器</h3>
+<p>AceReason 验证 1,024 条数学答案用了 <strong>3.9 秒</strong>，验证同样多的代码答案用了 <strong>552.4 秒</strong>。如果两类样本在同一批同步更新，数学题先验完，整批仍要等代码测试结束。</p></article>
+<article class="card"><h3>2.2　聊天场景中，验证器可能给出相反的排序</h3>
+<p>用户问“这段开头怎么改？”　A 直接说：“删掉第一句，从例子讲起。”　B 先夸一句：“你很会讲故事！删掉第一句，从例子讲起。”</p>
+<p>两条回复给了相同的修改建议。偏好直截了当的裁判可能选 A，偏好先赞美再提意见的裁判可能选 B。若没有用户的偏好信息，训练就可能收到相反的奖励信号。</p></article></div>
+<aside hidden><div class="clockline">01:32 – 01:49　·　17 秒</div><div class="promptline">先对比耗时，再对比两个聊天裁判的排序</div><p>数学约四秒，代码九分多钟，同批更新要等慢的。聊天还有另一层问题：同一句建议，直接说还是先夸一句？用户偏好不同，两个裁判可能给出相反的排序。</p></aside>
+</section>
+<section class="slide topic mixing-detail" data-title="训练方式 · 纯 SFT 的离策略局限">
+<div class="kicker">为什么多领域混合训练会失败？</div><div class="source"><a href="#slide-26">厨房灯示范 · P26</a></div>
+<h1 class="title">3. 训练方式：<em>纯 SFT 沿固定示范学习</em></h1>
+<div class="sub">纯监督微调（SFT）是离策略（off-policy）学习。训练时给定示范的前文，模型学习下一步；使用时，前文也包含模型自己做过的选择。</div>
+<div class="body"><div class="row grow"><article class="card"><h3>示范里怎么关灯？</h3><p>用户说“关厨房灯”。工具返回吸顶灯和灯带，示范先问“关哪盏？”，等用户选灯带后，再调用工具关闭灯带。</p></article>
+<article class="card"><h3>模型自己走错一步呢？</h3><p>假设模型跳过追问，直接关了吸顶灯，用户纠正“我说的是灯带”。若示范只覆盖正确流程，模型就缺少从这一步恢复的练习。</p></article></div>
+<div class="takeaway"><span>泛化局限</span><div>多个领域的正确示范即使都见过，模型自己造成的新情形仍可能落在示范之外。</div></div></div>
+<aside hidden><div class="clockline">01:49 – 02:10　·　21 秒</div><div class="promptline">顺着关灯示范讲一遍，再从模型跳过追问的那一步讲起</div><p>SFT 每一步都接着示范往下学。关灯的示范里，助手先问哪盏，再关灯带。可模型自己可能先关错了灯，用户才说“我指的是灯带”。正确示范没有经过这个局面，照着示范学会关灯，也可能没学会怎么纠错。</p></aside>
+</section>
+<section class="slide divider" data-title="第二节目录 · Cascade-RL 文章">
+<div class="dv-left"><div class="dv-no">02</div><div class="dv-of">PART 2 / 4</div></div>
+<div class="dv-right"><h1>Cascade-RL 文章</h1><p class="dv-q">第二节目录</p><div class="dv-items">
+<a href="#slide-9"><span class="dv-pg">P9</span><b>三篇论文与作者</b></a>
+<a href="#slide-10"><span class="dv-pg">P10</span><b>四个核心要点</b></a>
+<a href="#slide-11"><span class="dv-pg">P11–13</span><b>On-policy 训练、奖励误判与数据冲突</b></a>
+<a href="#slide-14"><span class="dv-pg">P14–16</span><b>分领域强化学习、能力迁移与 MOPD</b></a>
+</div></div>
+<aside hidden><div class="clockline">02:10 – 02:16　·　6 秒</div><div class="promptline">指向三篇论文和后续实验</div><p>先认识三篇论文，再用四个要点串起后面的实验。</p></aside></section>
+<section class="slide topic paper-intro" data-title="三篇论文与作者">
+<div class="kicker">2. Cascade-RL 文章</div><h1 class="title">三篇论文与作者</h1><p class="paper-meta">三篇论文按 arXiv 首次提交日期排列，作者按论文署名顺序列出。</p><div class="paper-list"><article><div class="paper-heading"><time datetime="2025-05-22">2025-05-22</time><h2><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.16400">AceReason-Nemotron ↗</a></h2></div><p class="paper-subtitle">Advancing Math and Code Reasoning through Reinforcement Learning</p><p class="paper-authors">Yang Chen, Zhuolin Yang, Zihan Liu, Chankyu Lee, Peng Xu, Mohammad Shoeybi, Bryan Catanzaro, Wei Ping</p></article><article><div class="paper-heading"><time datetime="2025-12-15">2025-12-15</time><h2><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2512.13607">Nemotron-Cascade ↗</a></h2><span class="award"><a target="_blank" rel="noopener" href="https://media.neurips.cc/Conferences/NeurIPS2026/press/NeurIPS2026-Fact_Sheet.pdf#page=8">NeurIPS 2026 Best Paper ↗</a></span></div><p class="paper-subtitle">Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models</p><p class="paper-authors">Boxin Wang, Chankyu Lee, Nayeon Lee, Sheng-Chieh Lin, Wenliang Dai, Yang Chen, Yangyi Chen, Zhuolin Yang, Zihan Liu, Mohammad Shoeybi, Bryan Catanzaro, Wei Ping</p></article><article><div class="paper-heading"><time datetime="2026-03-19">2026-03-19</time><h2><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.19220">Nemotron-Cascade 2 ↗</a></h2></div><p class="paper-subtitle">Post-Training LLMs with Cascade RL and Multi-Domain On-Policy Distillation</p><p class="paper-authors">Zhuolin Yang, Zihan Liu, Yang Chen, Wenliang Dai, Boxin Wang, Sheng-Chieh Lin, Chankyu Lee, Yangyi Chen, Dongfu Jiang, Jiafan He, Renjie Pi, Grace Lam, Nayeon Lee, Alexander Bukharin, Mohammad Shoeybi, Bryan Catanzaro, Wei Ping</p></article></div>
+<aside hidden><div class="clockline">02:16 – 02:43　·　27 秒</div><div class="promptline">依次介绍三篇论文，指出第二篇的会议奖项</div><p>第一篇 AceReason 从数学和代码两个领域开始，研究先练数学、再练代码的效果。第二篇 Nemotron-Cascade 把这个方法扩到五个阶段，获得了 NeurIPS 2026 最佳论文奖。第三篇 Cascade 2 继续增加领域，并引入多领域在线策略蒸馏，把不同阶段学到的能力带回同一个模型。</p></aside></section>
+<section class="slide topic" data-title="三篇论文的四个要点"><div class="kicker">2. Cascade-RL 文章</div>
+<h1 class="title">从四个方面读懂 <em>Cascade RL</em></h1><div class="body"><div class="findings four-points"><a href="#slide-11"><h3><span>01　训练</span>严格 on-policy</h3><p>当前模型生成一批回答，只用这批回答更新一次。更新后重新采样，让生成回答的策略和训练时的策略保持一致。</p></a><a href="#slide-12"><h3><span>02　数据与奖励</span>清理冲突样本，减少奖励误判</h3><p>用户要求“一句话说明”时，检查标注是否仍偏好长答。代码题则用正确解和典型错解检验测试用例，避免错解得奖、正解被罚。</p></a><a href="#slide-14"><h3><span>03　训练顺序</span>按领域依次做 RL</h3><p>第一代 Cascade 先做偏好对齐和指令遵循，再依次训练数学、代码和软件工程。每完成一个阶段，都回测之前的领域。</p></a><a href="#slide-16"><h3><span>04　能力恢复</span>用 MOPD 恢复旧能力</h3><p>Cascade 2 从各领域表现最好的检查点选教师。学生自己生成回答，对应领域的教师逐词提供反馈，帮助学生恢复已退化的能力。</p></a></div></div><aside hidden><div class="clockline">02:43 – 03:08　·　25 秒</div><div class="promptline">依次介绍 on-policy、数据与奖励、分领域 RL、MOPD</div><p>第一，当前模型采样，每批只更新一次。第二，把数据与奖励放在一起看，样本要求要一致，判分也要准。第三，按领域依次做强化学习，每个阶段结束后回测。第四，领域增多后，用 MOPD 让各领域的教师帮助学生恢复旧能力。</p></aside></section>
+<section class="slide topic policy-update" data-title="训练 · 严格 on-policy">
+<div class="kicker">2. Cascade-RL 文章　·　训练 · 严格 on-policy</div>
+<div class="source"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · §3 / Fig. 3c ↗</a>　<a href="https://arxiv.org/html/2512.13607v2#S6.F10" target="_blank" rel="noopener">Cascade · §4.1–4.2 / 图 10 ↗</a>　<a href="https://arxiv.org/pdf/2603.19220" target="_blank" rel="noopener">Cascade 2 · §4.1 ↗</a></div>
+<h1 class="title">严格 on-policy 训练，<em>每批只更新一次，策略熵更稳定</em></h1>
+<div class="sub">三篇论文的 GRPO 都采用严格的 on-policy 训练。当前模型生成一批回答，用它更新一次参数，随后立即用新模型重新采样。</div>
 <div class="body">
-<div class="findings six-points"><a href="#slide-6"><h3><span>01</span>按领域依次做 RL，旧能力大多保得住</h3><p>AceReason 先练数学再练代码，四项 AIME 成绩变化都在 <strong>±1 分</strong>内。Cascade 8B 多数非目标任务的单阶段变化也在 2 分以内。</p><p>模型自己生成回答。如果旧技能还能帮它拿到奖励，它就有机会继续练习这些技能。</p></a><a href="#slide-7"><h3><span>02</span>前一阶段能为下一阶段打基础</h3><p>只做数学 RL，7B 和 14B 在 LiveCodeBench v5 上分别提高了 <strong>6.8 分和 5.5 分</strong>。</p><p>Cascade 8B 做完偏好对齐，代码得分从 <strong>59.2 升到 70.2</strong>。作者认为，减少重复推理让模型更容易在限长内写完答案。</p></a><a href="#slide-8"><h3><span>03</span>奖励有冲突，就要调整顺序和评分规则</h3><p>Cascade 8B 做完偏好对齐，指令遵循得分从 <strong>70.8 降到 50.1</strong>。再练指令遵循，得分回到 <strong>90.4</strong>。</p><p>当回答既要详尽又要限字，可以先检查字数，再比较合格答案的质量。</p></a><a href="#slide-10"><h3><span>04</span>每批只更新一次，训练更稳定</h3><p>AceReason 用同一批回答更新 2 次或 4 次，<strong>约 100 步</strong>时策略熵骤降，模型尝试的解法越来越少。</p><p>三篇都采用严格的 on-policy GRPO。每次更新后，都用新模型重新采样。</p></a><a href="#slide-11"><h3><span>05</span>领域增多后，用蒸馏恢复旧能力</h3><p>只调顺序仍会掉分。Cascade 2 选出各领域最好的检查点当教师，在学生自己的回答上逐个 token 做蒸馏。</p><p>数学成绩<strong>约 30 步</strong>恢复到教师水平。偏好评测中，难题得分在 <strong>52 步</strong>后从 71.5 升至 85.5。</p></a><a href="#slide-12"><h3><span>06</span>数据和奖励越干净，RL 上限越高</h3><p>测试太弱，<strong>错解也能得分</strong>（假阳性）。模型在训练中途出现明显掉分。</p><p>测试本身有误，<strong>正确解也被判错</strong>（假阴性）。模型得不到应有的奖励，分数在较低水平就停滞了。</p></a></div>
+<div class="stack"><div class="stack-bar"><button class="tab">每批更新几次</button><button class="tab">奖励模型</button></div><div class="panels">
+<div class="panel"><div class="row grow"><div class="figbox" style="flex:1"><img class="fig" tabindex="0" src="media/paper/ace-fig3c.png" alt="AceReason 图 3c · 策略熵"></div><div class="col grow" style="flex:1.4"><article class="card"><small>AceReason　/　数学 RL</small><h3>重复更新，约 100 步时熵骤降</h3><p>早期实验中，作者用每批回答更新 2 次或 4 次，模型尝试的解法越来越少。图中红线是 Clip-Higher 对照，每批更新一次的绿线保持在 0.25 附近。</p></article><article class="card"><small>每批只更新一次</small><h3>为什么裁剪不起作用？</h3><p>计算梯度时，当前策略和生成回答的策略相同。同一个 token 在两者下的概率比为 1，处于裁剪区间内，clip 不改变梯度。</p></article></div></div></div>
+<div class="panel rm-comparison">
+<div class="rm-setup"><strong>2025 年的对照实验</strong>　NVIDIA 用同一问题下成对的偏好回答训练奖励模型，让更受偏好的回答得分更高。研究者固定 AceReason-7B 策略模型和 RLHF 配方，分别用 7B、14B、32B、72B 奖励模型打分。</div>
+<div class="figbox"><img class="fig" tabindex="0" src="media/paper/fig10-rm-size.png" alt="Nemotron-Cascade 图 10。横轴是奖励模型规模；三个子图分别为 ArenaHard、AIME25 和 LiveCodeBench v6。"></div>
+<div class="row rm-results"><article class="card"><h3>对话：高分可能来自写得更长</h3><p>看左图的 7B：普通评分约 50.8，控制文风后降到约 45.8。作者观察到，策略学会了靠拉长回答拿高分。换成 72B 奖励模型，回答长度更稳定，控制文风后得分约 53。</p></article><article class="card"><h3>数学和代码：收益幅度不同</h3><p>从 7B 换到 72B 奖励模型，中图的 AIME25 准确率从约 51.2% 升至 53.7%。右图的代码准确率始终在 48% 左右，四组相差不到 1 个百分点。</p></article></div></div>
+</div></div>
 </div>
-<div class="takeaway"><span>要点</span><div>先判断新任务能否复用旧技能，再看两边的奖励是否一致。每练完一个阶段，都要回测旧任务。</div></div>
-<aside hidden><div class="clockline">01:12 – 01:59　·　47 秒</div><div class="promptline">先沿上排从左向右，再指下排</div><p>这三篇论文有六个核心观点。先看上排，换一个领域继续练，会发生什么？先练数学再练代码，数学大多能保住。反过来看，还没开始练代码，数学训练就可能让代码变好。可偏好对齐和指令遵循放在一起，有时却会互相拖累。</p><p>再看下排。训练不稳，先看同一批回答用了几次。旧能力退化了，看看以前保存的模型能不能当老师。模型越练越差，还得查查判分准不准。</p></aside>
+<div class="takeaway"><span>要点</span><div>按 token 计算损失，KL 和熵损失系数均设为 0。此时 GRPO 的更新等价于带组内基线的 REINFORCE。</div></div>
+<div class="takeaway rm-conclusion"><span>要点</span><div>比较奖励模型，要看训练后的策略表现：控制回答风格后，对话质量是否仍有提升？数学和代码的独立评测是否也有收益？</div></div>
+<aside hidden><div class="clockline">03:08 – 03:51　·　43 秒</div><div class="promptline">先读策略熵曲线，再切到“奖励模型”，对照图 10 的三个子图</div><p>同一批回答，能不能多用几次？AceReason 试过更新两次或四次，大约一百步时，策略熵迅速下降。直观地说，模型越来越倾向于重复同一种解法。看绿色这条线，每批只更新一次，熵就稳定得多。</p><p>再看奖励模型。NVIDIA 用成对回答教模型判断偏好，再固定同一个 7B 策略，换四种规模的奖励模型。看左图：用 7B 打分时，策略靠写长拿分，控制文风后只剩约 46 分。用 72B 打分时，控制文风后仍有 53 分。再看右边，数学提高约两个半百分点，代码几乎持平。</p></aside>
 </section>
-<section class="slide topic" data-title="观点一 · 旧能力保留">
-<div class="kicker">1. 迁移与冲突　·　观点一 · 旧能力保留</div>
+<section class="slide topic" data-title="数据筛选 · 判分可靠性与题目难度">
+<div class="kicker">2. Cascade-RL 文章　·　数据筛选 · 判分可靠性与题目难度</div>
+<div class="source"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · §4.3.6 / Figure 5 / Table 3 ↗</a></div>
+<h1 class="title">为什么 RL 训练要<em>先筛数据？</em></h1>
+<div class="sub">AceReason 的两组实验回答两个选题问题：代码题的测试能否判准对错？数学题的难度是否适合当前模型？</div>
+<div class="body">
+<div class="stack"><div class="stack-bar"><button class="tab">代码题：筛掉会误判的题</button><button class="tab">数学题：按难度筛选</button></div><div class="panels">
+<div class="panel"><div class="row grow"><div class="figbox" style="flex:1"><img class="fig" tabindex="0" src="media/paper/ace-fig5.png" alt="AceReason 图 5 · 错误奖励对代码训练的影响"></div><div class="col grow" style="flex:1.42"><article class="card"><small>假阳性　/　红线</small><h3>测试太弱，错误程序也得分</h3><p>绿色使用清洗过的题，最终约 52 分。红色混入测试太弱的题，部分错误程序也能通过。模型在评测集上的得分最终跌到约 42 分。</p></article><article class="card"><small>假阴性　/　蓝线</small><h3>测试有误，正确程序也被判错</h3><p>有些题连正确的参考解也无法通过。模型做对了却拿不到奖励，蓝线接近 49 分后就停滞回落，绿色基线继续升到约 52 分。</p></article></div></div></div>
+<div class="panel"><div class="tbl num last"><table><thead><tr><th>训练用题（7B 模型 · 24K 阶段）</th><th>题目数</th><th>AIME 2024</th><th>AIME 2025</th></tr></thead><tbody>
+<tr><td>起始检查点</td><td>—</td><td>62.2</td><td>50.2</td></tr>
+<tr><td>全量题</td><td>约 49K</td><td>63.3</td><td>51.1</td></tr>
+<tr><td>简单题</td><td>约 10K</td><td>64.4</td><td>50.8</td></tr>
+<tr><td>中等题</td><td>约 4.6K</td><td>65.3</td><td>51.9</td></tr>
+<tr><td>困难题</td><td>约 2.2K</td><td>65.9</td><td>52.5</td></tr></tbody></table></div><div class="eq">对比全量题和困难题：约 2,200 道困难题在两项评测中都超过了约 49,000 道全量题，AIME 2024 高 2.6 分，AIME 2025 高 1.4 分。</div></div>
+</div></div>
+</div>
+<div class="takeaway"><span>要点</span><div>入库前，用正确解和典型错解检查判分，修正或剔除会误判的题。训练时，按难度分组试训，用独立评测挑选适合当前阶段的题。</div></div>
+<aside hidden><div class="clockline">03:51 – 04:43　·　52 秒</div><div class="promptline">先看绿线与红、蓝线，再切到数学表格，对比全量题和困难题两行</div><p>这页讲为什么要筛训练数据。先问一道代码题能不能判准。绿色用清洗过的题，最后约五十二分。红色混入了测试太弱的题，错误程序也拿奖励，最后跌到约四十二分。</p><p>蓝色是另一种误判：程序写对了也过不了测试。遇到这两种题，应先修测试或剔除题目，否则模型会反复收到错误反馈。</p><p>再看数学表，只对比全量题和困难题。从同一个模型出发，这个阶段用四万九千道全量题训练，AIME 2024 得六十三点三分。选两千二百道困难题训练，反而达到六十五点九分。筛数据既要检查判分，也要用独立评测确认哪种难度更适合当前模型。</p></aside>
+</section>
+<section class="slide topic order-evidence" data-title="领域训练顺序与能力恢复">
+<div class="kicker">2. Cascade-RL 文章　·　领域训练顺序</div>
+<div class="source"><a href="https://arxiv.org/html/2512.13607v2#S4.SS4" target="_blank" rel="noopener">Cascade §4.3–4.4 · 表 4–5 ↗</a>　<a href="https://arxiv.org/html/2603.19220v2#S4.SS2" target="_blank" rel="noopener">Cascade 2 §4.2 ↗</a>　<a href="https://arxiv.org/html/2603.19220v2#S4.SS5" target="_blank" rel="noopener">§4.5 ↗</a></div>
+<h1 class="title">多领域RL<em>为什么需要顺序？</em></h1>
+<div class="sub">训练 A 可能损害 B。若练完 A 后 B 掉分，可以把 B 放到后面补练，再回测 A 的收益保住了多少。</div>
+<div class="body"><div class="stack"><div class="stack-bar"><button class="tab">两代为何顺序相反</button><button class="tab">训练设置对照</button></div><div class="panels">
+<div class="panel"><div class="row grow"><div class="plot"><svg aria-label="对齐与指令遵循分数走势" role="img" viewbox="0 0 1070 575"><path d="M72 505H1017" stroke="#dae3e9"></path><text x="18" y="512">40</text><path d="M72 435H1017" stroke="#dae3e9"></path><text x="18" y="442">50</text><path d="M72 365H1017" stroke="#dae3e9"></path><text x="18" y="372">60</text><path d="M72 295H1017" stroke="#dae3e9"></path><text x="18" y="302">70</text><path d="M72 225H1017" stroke="#dae3e9"></path><text x="18" y="232">80</text><path d="M72 155H1017" stroke="#dae3e9"></path><text x="18" y="162">90</text><path d="M72 85H1017" stroke="#dae3e9"></path><text x="18" y="92">100</text><text text-anchor="middle" x="124" y="550">SFT</text><text text-anchor="middle" x="288" y="550">RLHF</text><text text-anchor="middle" x="452" y="550">IF-RL</text><text text-anchor="middle" x="616" y="550">Math</text><text text-anchor="middle" x="780" y="550">Code</text><text text-anchor="middle" x="944" y="550">SWE</text><text fill="#105587" font-weight="700" x="300" y="40">●  ArenaHard </text><polyline fill="none" points="124,295.0 288,154.30000000000007 452,169.0 616,176.0 780,170.40000000000003 944,169.69999999999993" stroke="#105587" stroke-width="6"></polyline><circle cx="124" cy="295.0" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="124" y="331.0">70.0</text><circle cx="288" cy="154.30000000000007" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="288" y="135.30000000000007">90.1</text><circle cx="452" cy="169.0" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="452" y="205.0">88.0</text><circle cx="616" cy="176.0" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="616" y="212.0">87.0</text><circle cx="780" cy="170.40000000000003" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="780" y="206.40000000000003">87.8</text><circle cx="944" cy="169.69999999999993" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="944" y="205.69999999999993">87.9</text><text fill="#e96a22" font-weight="700" x="640" y="40">●  IFEval </text><polyline fill="none" points="124,289.40000000000003 288,434.29999999999995 452,152.19999999999993 616,140.30000000000007 780,150.09999999999997 944,153.59999999999997" stroke="#e96a22" stroke-width="6"></polyline><circle cx="124" cy="289.40000000000003" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="124" y="270.40000000000003">70.8</text><circle cx="288" cy="434.29999999999995" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="288" y="470.29999999999995">50.1</text><circle cx="452" cy="152.19999999999993" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="452" y="133.19999999999993">90.4</text><circle cx="616" cy="140.30000000000007" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="616" y="121.30000000000007">92.1</text><circle cx="780" cy="150.09999999999997" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="780" y="131.09999999999997">90.7</text><circle cx="944" cy="153.59999999999997" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="944" y="134.59999999999997">90.2</text></svg></div><div class="col grow" style="flex:1">
+<article class="card"><h3>第一代：先对齐偏好，后补指令</h3><p>偏好对齐用奖励模型给每条回答打分。RLHF 后指令得分从 70.8 降到 50.1，随后补练指令，回升到 90.4。</p></article>
+<article class="card"><h3>第二代：先练指令，后补偏好</h3><p>先练指令可能损害偏好表现。新版 RLHF 用生成式裁判比较回答，只在思考模式训练，对指令影响很小，因此可以放在后面补偏好。</p></article></div></div></div>
+<div class="panel"><div class="tbl"><table class="order-settings"><thead><tr><th>对比项</th><th>第一代 · 8B 统一模型</th><th>第二代 · 30B-A3B</th></tr></thead><tbody>
+<tr><td>阶段与模式</td><td>先做偏好对齐（RLHF），思考与非思考各半。再做指令遵循（IF-RL），只用非思考模式。</td><td>先 IF-RL → 多领域 RL → MOPD → RLHF。IF-RL 和 RLHF 均只用思考模式。</td></tr>
+<tr><td>指令数据与奖励</td><td>清洗 Llama-Nemotron 指令，补充 LMSYS 请求及 IF-RLVR 样本。分两轮从 IFEval 类约束练到 IFBench 类约束，用规则验收。</td><td>沿用 Nano-v3 可验证指令，例如“少于 200 词”。按规则判分，超长且未完成给零分。</td></tr>
+<tr><td>偏好数据与奖励</td><td>从偏好数据中抽取请求，剔除数学和竞赛编程题。72B 奖励模型对每条最终回答单独打分。</td><td>混合 HelpSteer3、Arena 人类偏好子集和合成安全数据。生成式奖励模型两两比较回答，并在质量达标后奖励简洁。</td></tr>
+<tr><td>排序依据</td><td>RLHF 后 IFEval 从 70.8 降至 50.1，补练 IF-RL 后升至 90.4。作者试过倒序，效果更差。</td><td>IF-RL 会拉低偏好表现，而选定的 RLHF 对指令影响很小。先练指令还可为后续蒸馏提供教师。</td></tr>
+</tbody></table></div></div>
+</div></div></div>
+<div class="takeaway"><span>要点</span><div>先测一个领域的训练会让哪项能力退步，再决定把哪项放到后面补练。</div></div>
+<aside hidden><div class="clockline">04:43 – 05:43　·　60 秒</div><div class="promptline">先指第一代的橙线，再讲第二代；需要展开时切到“训练设置对照”</div><p>看第一代的橙线。先做偏好对齐，指令得分从 70.8 跌到 50.1。接着补练指令，得分回到 90.4。</p><p>第二代先练指令，偏好表现可能受损。但它后来的 RLHF 改用生成式裁判比较回答，而且只在思考模式下训练。作者观察到，这样补偏好，对指令的影响很小。</p><p>所以，两代顺序不同，依据是各自实测的干扰方向。</p></aside></section>
+<section class="slide topic" data-title="按领域训练 · 旧能力保留">
+<div class="kicker">2. Cascade-RL 文章　·　按领域训练 · 旧能力保留</div>
 <div class="source"><a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade · §4.1.1 / Tables 2, 4–8 ↗</a>　<a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · Table 4 ↗</a></div>
 <h1 class="title">按领域依次做 RL，<em>旧能力大多能保住</em></h1>
 <div class="sub">Cascade 8B 逐阶段评测。多数非目标任务的分数变化在 2 分以内。绿色标出各行最高分，红色标出最大单次降幅。</div>
 <div class="body">
-<div class="stack"><div class="stack-bar"><button class="tab">Cascade 8B 逐阶段得分</button><button class="tab">AceReason 先数学后代码</button><button class="tab">作者如何解释</button></div><div class="panels">
+<div class="stack"><div class="stack-bar"><button class="tab">Cascade 8B 逐阶段得分</button><button class="tab">作者如何解释</button></div><div class="panels">
 <div class="panel"><div class="tbl num compact"><table><thead><tr><th>8B 统一模型</th><th>SFT</th><th>RLHF</th><th>IF-RL</th><th>数学</th><th>代码</th><th>SWE</th><th>最终分 − 峰值</th></tr></thead><tbody>
 <tr><td><span class="">ArenaHard</span></td><td><span class="">70.0</span></td><td><span class="peak">90.1</span></td><td><span class="">88.0</span></td><td><span class="">87.0</span></td><td><span class="">87.8</span></td><td><span class="">87.9</span></td><td><span class="">−2.2</span></td></tr>
 <tr><td><span class="">IFEval</span></td><td><span class="">70.8</span></td><td><span class="danger">50.1</span></td><td><span class="">90.4</span></td><td><span class="peak">92.1</span></td><td><span class="">90.7</span></td><td><span class="">90.2</span></td><td><span class="">−1.9</span></td></tr>
@@ -74,19 +165,14 @@
 <tr><td><span class="">LCB v5</span></td><td><span class="">59.2</span></td><td><span class="">70.2</span></td><td><span class="">70.2</span></td><td><span class="">70.6</span></td><td><span class="peak">75.3</span></td><td><span class="">74.3</span></td><td><span class="">−1.0</span></td></tr>
 <tr><td><span class="">LCB v6</span></td><td><span class="">56.7</span></td><td><span class="">67.2</span></td><td><span class="">66.7</span></td><td><span class="">67.4</span></td><td><span class="peak">71.5</span></td><td><span class="">71.1</span></td><td><span class="">−0.4</span></td></tr>
 <tr><td><span class="">SWE-bench Verified</span></td><td><span class="">26.1</span></td><td><span class="">28.2</span></td><td><span class="">28.3</span></td><td><span class="">30.6</span></td><td><span class="">31.6</span></td><td><span class="peak">37.2</span></td><td><span class="">0</span></td></tr></tbody></table></div></div>
-<div class="panel"><div class="tbl num"><table><thead><tr><th>AceReason</th><th>数学 RL 后</th><th>代码 RL 后</th><th>数学分变化</th><th>同期 LCB v5 变化</th></tr></thead><tbody>
-<tr><td>7B · AIME 2024</td><td>65.9</td><td>66.9</td><td>+1.0</td><td>44.4 → 51.8</td></tr>
-<tr><td>7B · AIME 2025</td><td>52.5</td><td>51.7</td><td>−0.8</td><td>44.4 → 51.8</td></tr>
-<tr><td>14B · AIME 2024</td><td>76.6</td><td>75.7</td><td>−0.9</td><td>58.6 → 61.1</td></tr>
-<tr><td>14B · AIME 2025</td><td>63.4</td><td>63.9</td><td>+0.5</td><td>58.6 → 61.1</td></tr></tbody></table></div><div class="eq">两个规模的代码得分都上升，四项数学成绩的变化均在 ±1 分内。</div></div>
 <div class="panel"><div class="story retention"><div><small>01　/　采样</small><h3>模型自己生成训练样本</h3><p>换到代码题后，模型仍可能用上做数学题时学会的拆解步骤、检查结果等方法。</p></div><div><small>02　/　奖励</small><h3>旧方法仍能得到奖励</h3><p>只要程序通过测试，用旧方法解题也能得分。模型在练代码的同时，仍有机会巩固这些推理习惯。</p></div><div><small>03　/　对比</small><h3>SFT 依赖给定的示范</h3><p>如果下一阶段的监督微调只用代码示范，数学样本就不再参与训练。要继续用它们监督模型，需要主动混回旧样本。</p></div></div></div>
 </div></div>
 </div>
-<div class="takeaway"><span>要点</span><div>AceReason 先练数学再练代码，四项 AIME 成绩变化都在 ±1 分内。Cascade 8B 完成五个阶段后，九项成绩距各自峰值最多 2.2 分。</div></div>
-<aside hidden><div class="clockline">01:59 – 03:10　·　71 秒</div><div class="promptline">先指 AIME25 的数学列和代码列，再切到“AceReason 先数学后代码”和“作者如何解释”</div><p>先看第一代 Cascade，每列是一个训练阶段。看 AIME 2025 这行，练完数学是 81.9，改练代码后是 80.5，只降了 1.4 分。大多数没在这一轮专门训练的任务，变化也在两分以内。红色的 50.1 是个例外，第三个观点会讲。</p><p>再看 AceReason。两个模型各测两套数学题，改练代码后，四项数学成绩的变化都没超过一分。</p><p>为什么？作者认为，模型自己写代码时，仍会用到拆解问题、检查结果这些旧方法。只要这些方法能帮它拿到奖励，就有机会继续练到。换成监督微调，如果只给代码示范，原来的数学样本就不再参与训练了。</p></aside>
+<div class="takeaway"><span>要点</span><div>Cascade 8B 完成五个阶段后，九项成绩距各自峰值最多 2.2 分。</div></div>
+<aside hidden><div class="clockline">05:43 – 06:51　·　68 秒</div><div class="promptline">先指 AIME25 的数学列和代码列，再切到“作者如何解释”</div><p>先看第一代 Cascade，每列是一个训练阶段。看 AIME 2025 这行，练完数学是 81.9，改练代码后是 80.5，只降了 1.4 分。大多数没在这一轮专门训练的任务，变化也在两分以内。红色的 50.1 是个例外，就是前面看到的指令遵循退化。</p><p>再看最右一列。五个阶段结束后，这九项评测与各自历史峰值的差距都在 2.2 分以内。</p><p>为什么？作者认为，模型自己写代码时，仍会用到拆解问题、检查结果这些旧方法。只要这些方法能帮它拿到奖励，就有机会继续练到。换成监督微调，如果只给代码示范，原来的数学样本就不再参与训练了。</p></aside>
 </section>
-<section class="slide topic" data-title="观点二 · 正迁移">
-<div class="kicker">1. 迁移与冲突　·　观点二 · 正迁移</div>
+<section class="slide topic" data-title="按领域训练 · 正迁移">
+<div class="kicker">2. Cascade-RL 文章　·　按领域训练 · 正迁移</div>
 <div class="source"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · Table 4 ↗</a>　<a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade · Tables 2, 4 / §5.3 ↗</a></div>
 <h1 class="title">前一阶段能为后续任务打基础，<em>只练数学也能提高代码成绩</em></h1>
 <div class="sub">三组实验都用 LiveCodeBench v5 测代码能力。前两组只做数学 RL，第三组做偏好对齐（RLHF），训练时剔除了数学和竞赛编程题。</div>
@@ -107,52 +193,10 @@
 </div></div>
 </div>
 <div class="takeaway"><span>要点</span><div>作者认为，数学和代码共用推理能力。偏好对齐还减少了冗长、重复的推理，让模型更容易在相同的输出长度限制内写完代码。</div></div>
-<aside hidden><div class="clockline">03:10 – 04:08　·　58 秒</div><div class="promptline">指前两组数学训练，再指第三组偏好对齐</div><p>现在反过来问，只练数学，能不能让代码变好？</p><p>看前两组。在同一个代码评测里，AceReason 的七十亿和一百四十亿参数模型只做了数学强化学习，代码得分就分别涨了 6.8 分和 5.5 分。分步骤推理、检查中间结果，这些做法写程序也用得上。</p><p>第三组做偏好对齐时，特意去掉了数学题和竞赛编程题，代码得分还是从 59.2 涨到 70.2。作者认为，模型少写了很多重复推理，同样的长度限制下，原来写到一半的答案就有机会写完了。</p></aside>
+<aside hidden><div class="clockline">06:51 – 07:37　·　46 秒</div><div class="promptline">指前两组数学训练，再指第三组偏好对齐</div><p>现在反过来问，只练数学，能不能让代码变好？</p><p>看前两组。在同一个代码评测里，AceReason 的七十亿和一百四十亿参数模型只做了数学强化学习，代码得分就分别涨了 6.8 分和 5.5 分。分步骤推理、检查中间结果，这些做法写程序也用得上。</p><p>第三组做偏好对齐时，特意去掉了数学题和竞赛编程题，代码得分还是从 59.2 涨到 70.2。作者认为，模型少写了很多重复推理，同样的长度限制下，原来写到一半的答案就有机会写完了。</p></aside>
 </section>
-<section class="slide topic" data-title="观点三 · 目标冲突">
-<div class="kicker">1. 迁移与冲突　·　观点三 · 目标冲突</div>
-<div class="source"><a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade · §4.4 / Tables 4–5 ↗</a>　<a href="https://arxiv.org/pdf/2603.19220" target="_blank" rel="noopener">Cascade 2 · §4.2 ↗</a></div>
-<h1 class="title">相似请求遇到相反的奖励，<em>要调整训练顺序和评分规则</em></h1>
-<div class="sub">例如，用户要求在 300 字内写摘要。补充细节可能更讨人喜欢，但多写一句就可能超出字数限制。</div>
-<div class="body">
-<div class="stack"><div class="stack-bar"><button class="tab">偏好与指令遵循</button><button class="tab">两代为何顺序相反</button></div><div class="panels">
-<div class="panel"><div class="row grow"><div class="plot"><svg aria-label="对齐与指令遵循分数走势" role="img" viewbox="0 0 1070 575"><path d="M72 505H1017" stroke="#dae3e9"></path><text x="18" y="512">40</text><path d="M72 435H1017" stroke="#dae3e9"></path><text x="18" y="442">50</text><path d="M72 365H1017" stroke="#dae3e9"></path><text x="18" y="372">60</text><path d="M72 295H1017" stroke="#dae3e9"></path><text x="18" y="302">70</text><path d="M72 225H1017" stroke="#dae3e9"></path><text x="18" y="232">80</text><path d="M72 155H1017" stroke="#dae3e9"></path><text x="18" y="162">90</text><path d="M72 85H1017" stroke="#dae3e9"></path><text x="18" y="92">100</text><text text-anchor="middle" x="124" y="550">SFT</text><text text-anchor="middle" x="288" y="550">RLHF</text><text text-anchor="middle" x="452" y="550">IF-RL</text><text text-anchor="middle" x="616" y="550">Math</text><text text-anchor="middle" x="780" y="550">Code</text><text text-anchor="middle" x="944" y="550">SWE</text><text fill="#105587" font-weight="700" x="300" y="40">●  ArenaHard </text><polyline fill="none" points="124,295.0 288,154.30000000000007 452,169.0 616,176.0 780,170.40000000000003 944,169.69999999999993" stroke="#105587" stroke-width="6"></polyline><circle cx="124" cy="295.0" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="124" y="331.0">70.0</text><circle cx="288" cy="154.30000000000007" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="288" y="135.30000000000007">90.1</text><circle cx="452" cy="169.0" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="452" y="205.0">88.0</text><circle cx="616" cy="176.0" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="616" y="212.0">87.0</text><circle cx="780" cy="170.40000000000003" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="780" y="206.40000000000003">87.8</text><circle cx="944" cy="169.69999999999993" fill="#105587" r="8"></circle><text fill="#105587" text-anchor="middle" x="944" y="205.69999999999993">87.9</text><text fill="#e96a22" font-weight="700" x="640" y="40">●  IFEval </text><polyline fill="none" points="124,289.40000000000003 288,434.29999999999995 452,152.19999999999993 616,140.30000000000007 780,150.09999999999997 944,153.59999999999997" stroke="#e96a22" stroke-width="6"></polyline><circle cx="124" cy="289.40000000000003" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="124" y="270.40000000000003">70.8</text><circle cx="288" cy="434.29999999999995" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="288" y="470.29999999999995">50.1</text><circle cx="452" cy="152.19999999999993" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="452" y="133.19999999999993">90.4</text><circle cx="616" cy="140.30000000000007" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="616" y="121.30000000000007">92.1</text><circle cx="780" cy="150.09999999999997" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="780" y="131.09999999999997">90.7</text><circle cx="944" cy="153.59999999999997" fill="#e96a22" r="8"></circle><text fill="#e96a22" text-anchor="middle" x="944" y="134.59999999999997">90.2</text></svg></div><div class="col grow" style="flex:1"><article class="card"><h3>第一代先做偏好对齐</h3><p>8B 统一模型做完 RLHF，偏好得分从 70.0 升到 90.1，指令遵循从 70.8 降到 50.1。随后只在非思考模式做 IF-RL，指令遵循回到 90.4。</p></article><article class="card"><h3>第二代先练指令遵循</h3><p>新版 RLHF 对指令遵循影响很小。作者先用 IF-RL 练好指令遵循，再用后续阶段恢复偏好表现。</p></article></div></div></div>
-<div class="panel"><div class="tbl "><table><thead><tr><th>训练流程</th><th>观测到的冲突</th><th>作者的应对</th></tr></thead><tbody>
-<tr><td>Cascade</td><td>RLHF 后 ArenaHard 从 70.0 升至 90.1，IFEval 从 70.8 降至 50.1</td><td>先对齐，再做 IF-RL。IFEval 回到 90.4</td></tr>
-<tr><td>Cascade 2</td><td>早期 IF-RL 会影响偏好对齐，新版 RLHF 对指令遵循影响较小</td><td>先练 IF-RL，保留教师检查点，后续恢复偏好能力</td></tr></tbody></table></div><div class="eq">第一代 8B 统一模型只在非思考模式做 IF-RL。第二代在思考模式做 IF-RL，直接用规则判分。</div></div>
-</div></div>
-</div>
-<div class="takeaway"><span>要点</span><div>第一代的专用思考模型采用门控奖励。先检查字数和格式，违反硬约束就给零分。只有合格的回答才交给奖励模型比较质量。</div></div>
-<aside hidden><div class="clockline">04:08 – 05:26　·　78 秒</div><div class="promptline">先指橙线的低点和回升，再指右侧第二代的顺序</div><p>为什么偏好对齐能帮到代码，却会伤到指令遵循？想象用户要一篇三百字以内的摘要。多补一段背景，读起来更完整，偏好模型可能更喜欢。可一旦超了字数，规则就判失败。请求越相似，奖励鼓励的行为又恰好相反，冲突就越明显。</p><p>看橙线，第一代做完偏好对齐，指令遵循得分从 70.8 掉到 50.1。这条线对应八十亿参数的统一模型。它接着只在非思考模式练指令遵循，得分又回到 90.4。第二代换了奖励模型，后面的偏好训练对指令遵循影响很小，所以先练指令遵循，再恢复偏好表现。</p><p>第一代还有一条技术路线。对于专用思考模型，作者设计了门控奖励。先看摘要有没有超字数，超了就给零分。都没超的，再比较哪一份写得更好。</p></aside>
-</section>
-<section class="slide divider d2" data-title="训练稳定性与能力修复">
-<div class="dv-left"><div class="dv-no">02</div><div class="dv-of">PART 2 / 4</div></div>
-<div class="dv-right"><h1>训练稳定性与能力修复</h1><p class="dv-q">重复更新、能力漂移和错误奖励，分别会在训练曲线上留下什么迹象？</p><div class="dv-items"><a href="#slide-10"><span class="dv-pg">P10</span><b>观点四 · 更新稳定性</b></a><a href="#slide-11"><span class="dv-pg">P11</span><b>观点五 · 能力修复</b></a><a href="#slide-12"><span class="dv-pg">P12</span><b>观点六 · 奖励可靠性</b></a></div></div>
-<aside hidden><div class="clockline">05:26 – 05:38　·　12 秒</div><div class="promptline">过渡到训练过程</div><p>接下来看三个问题。怎样让训练更稳定？怎样恢复旧能力？怎样发现奖励打错了？</p></aside>
-</section>
-<section class="slide topic" data-title="观点四 · 更新稳定性">
-<div class="kicker">2. 稳定性与能力修复　·　观点四 · 更新稳定性</div>
-<div class="source"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · §3 / Fig. 3c ↗</a>　<a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade · §4.1.2 / §6.3 ↗</a>　<a href="https://arxiv.org/pdf/2603.19220" target="_blank" rel="noopener">Cascade 2 · §4.1 ↗</a></div>
-<h1 class="title">严格 on-policy 训练，<em>每批只更新一次，策略熵更稳定</em></h1>
-<div class="sub">三篇论文的 GRPO 都采用严格的 on-policy 训练。当前模型生成一批回答，用它更新一次参数，随后立即用新模型重新采样。</div>
-<div class="body">
-<div class="stack"><div class="stack-bar"><button class="tab">每批更新几次</button><button class="tab">奖励模型与稳定性</button><button class="tab">奖励模型规模</button></div><div class="panels">
-<div class="panel"><div class="row grow"><div class="figbox" style="flex:1"><img class="fig" tabindex="0" src="media/paper/ace-fig3c.png" alt="AceReason 图 3c · 策略熵"></div><div class="col grow" style="flex:1.4"><article class="card"><small>AceReason　/　数学 RL</small><h3>重复更新，约 100 步时熵骤降</h3><p>早期实验中，作者用每批回答更新 2 次或 4 次，模型尝试的解法越来越少。图中红线是 Clip-Higher 对照，每批更新一次的绿线保持在 0.25 附近。</p></article><article class="card"><small>每批只更新一次</small><h3>为什么裁剪不起作用？</h3><p>计算梯度时，当前策略和生成回答的策略相同。同一个 token 在两者下的概率比为 1，处于裁剪区间内，clip 不改变梯度。</p></article></div></div></div>
-<div class="panel"><div class="tbl compact"><table class="academic-table research-table dense-table"><thead><tr><th>RM</th><th>技巧</th><th class="c">稳定步数</th><th class="c">ArenaHard</th><th class="c">ArenaHard（SC）</th><th class="c">AIME25</th></tr></thead><tbody>
-<tr><td rowspan="3">7B</td><td>KL = 1e-3 + token 级损失</td><td class="c">350</td><td class="c">46.63</td><td class="c">43.05</td><td class="c">52.55</td></tr>
-<tr><td>KL = 1e-3 + 序列级损失</td><td class="c">550</td><td class="c">48.71</td><td class="c">46.60</td><td class="c">53.23</td></tr>
-<tr class="ours-row"><td>+ 奖励整形（组内标准化后 tanh）</td><td class="c">950</td><td class="c">50.78</td><td class="c">45.76</td><td class="c">51.20</td></tr>
-<tr><td rowspan="2">72B</td><td>KL + 序列级 + 奖励整形</td><td class="c">500</td><td class="c">90.03</td><td class="c">89.11</td><td class="c">73.80</td></tr>
-<tr class="ours-row"><td>KL = 0 + token 级（正式配方）</td><td class="c">600</td><td class="c">91.04</td><td class="c">89.37</td><td class="c">75.03</td></tr>
-</tbody></table></div><div class="eq">7B 与 72B 奖励模型的对照设置不同，只比较各组内部的训练变化。</div></div>
-<div class="panel"><div class="row grow"><div class="figbox" style="flex:2"><img alt="Figure 10 · 奖励模型大小" class="fig" src="media/paper/fig10-rm-size.png" tabindex="0"/></div><div class="col grow" style="flex:1"><article class="card"><h3>比较 7B 和 72B</h3><p>小奖励模型更容易偏好长回答。长度增加时，要同步检查风格控制后的分数。</p></article><article class="card"><h3>实验对象</h3><p>这组奖励模型消融使用 AceReason-Nemotron-1.0-7B 策略模型，不能当作最终 8B 的训练曲线。</p></article></div></div></div>
-</div></div>
-</div>
-<div class="takeaway"><span>要点</span><div>按 token 计算损失，KL 和熵损失系数均设为 0。此时 GRPO 的更新等价于带组内基线的 REINFORCE。</div></div>
-<aside hidden><div class="clockline">05:38 – 06:27　·　49 秒</div><div class="promptline">指绿线和红线在约 100 步处分开，再指右下方的概率比</div><p>同一批回答，能不能多用几次？AceReason 试过更新两次或四次，大约一百步时，策略熵迅速下降。直观地说，模型越来越倾向于重复同一种解法。看绿色这条线，每批只更新一次，熵就稳定得多。</p><p>三篇论文的做法都很简单。当前模型生成一批回答，更新一次，就重新采样。算梯度时，当前模型和采样模型相同，概率比等于一，裁剪就不起作用。最后推动模型学习的，是每个回答比同组其他回答好多少。</p></aside>
-</section>
-<section class="slide topic" data-title="观点五 · 能力修复">
-<div class="kicker">2. 稳定性与能力修复　·　观点五 · 能力修复</div>
+<section class="slide topic" data-title="MOPD · 恢复旧能力">
+<div class="kicker">2. Cascade-RL 文章　·　MOPD · 恢复旧能力</div>
 <div class="source"><a href="https://arxiv.org/pdf/2603.19220" target="_blank" rel="noopener">Cascade 2 · §4.4 / Figure 3c / Table 3 ↗</a></div>
 <h1 class="title">领域增多后，<em>用多领域蒸馏恢复退化的能力</em></h1>
 <div class="sub">Cascade 2 发现，只调训练顺序仍会有能力回退。作者从同一条训练流程中，为每个领域选出验证表现最好的检查点作为教师。</div>
@@ -166,44 +210,30 @@
 </div></div>
 </div>
 <div class="takeaway"><span>要点</span><div>多领域在线策略蒸馏（MOPD）让学生自己生成回答，再由相应领域的教师逐 token 提供反馈。学生通过反向 KL 学习教师的预测分布。</div></div>
-<aside hidden><div class="clockline">06:27 – 07:32　·　65 秒</div><div class="promptline">先看左图数学教师的虚线，再讲右下方独立的偏好实验</div><p>第二代的任务更多了，光调顺序还是会掉分。比如推理变短了，数学题反而做差了。</p><p>作者从同一条训练流程里，挑出每个领域表现最好的检查点当老师。这叫多领域在线策略蒸馏，简称 MOPD。学生自己写答案。老师读到回答的每个位置，都会给出下一个词的概率分布。学生通过反向 KL 向老师学习，推理中间也能得到反馈。</p><p>左图是数学实验，蓝线在大约三十步时回到九十二分，达到了虚线所示的教师水平。右下角是另一组偏好实验。难题得分从 71.5 起步，蒸馏五十二步达到 85.5。常规偏好训练一百六十步是 80.7。</p></aside>
-</section>
-<section class="slide topic" data-title="观点六 · 奖励可靠性">
-<div class="kicker">2. 稳定性与能力修复　·　观点六 · 奖励可靠性</div>
-<div class="source"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · §4.3.6 / Figure 5 / Table 3 ↗</a></div>
-<h1 class="title">数据和奖励越干净，<em>RL 的上限越高</em></h1>
-<div class="sub">AceReason 7B 在代码训练中分别加入两类有问题的题目，观察模型在评测集上的表现。绿色曲线使用清洗过的训练数据。</div>
-<div class="body">
-<div class="stack"><div class="stack-bar"><button class="tab">两种奖励误判</button><button class="tab">训练难度的对照</button></div><div class="panels">
-<div class="panel"><div class="row grow"><div class="figbox" style="flex:1"><img class="fig" tabindex="0" src="media/paper/ace-fig5.png" alt="AceReason 图 5 · 错误奖励对代码训练的影响"></div><div class="col grow" style="flex:1.42"><article class="card"><small>假阳性　/　红线</small><h3>测试太弱，错误程序也得分</h3><p>测试漏掉边界情况，模型写错代码也能拿到奖励。红线起初跟绿色基线一起上升，训练中途突然下跌，最终约 42 分。</p></article><article class="card"><small>假阴性　/　蓝线</small><h3>测试有误，正确程序也被判错</h3><p>有些题连正确的参考解也无法通过。模型做对了却拿不到奖励，蓝线接近 49 分后就停滞回落，绿色基线继续升到约 52 分。</p></article></div></div></div>
-<div class="panel"><div class="tbl num last"><table><thead><tr><th>7B 数学训练 · 24K</th><th>数据量</th><th>AIME 2024</th><th>AIME 2025</th></tr></thead><tbody>
-<tr><td>起始检查点</td><td>—</td><td>62.2</td><td>50.2</td></tr>
-<tr><td>全量题</td><td>约 49K</td><td>63.3</td><td>51.1</td></tr>
-<tr><td>简单题</td><td>约 10K</td><td>64.4</td><td>50.8</td></tr>
-<tr><td>中等题</td><td>约 4.6K</td><td>65.3</td><td>51.9</td></tr>
-<tr><td>困难题</td><td>约 2.2K</td><td>65.9</td><td>52.5</td></tr></tbody></table></div><div class="eq">在这一阶段，困难题组比全量组的 AIME 2024 高 2.6 分。难度筛选与判分准确性需要分开评估。</div></div>
-</div></div>
-</div>
-<div class="takeaway"><span>要点</span><div>三篇论文都强调筛选题目、划分难度和减少奖励误判。检验代码测试是否可靠，要看它能否让正确解通过、拦住典型错解。</div></div>
-<aside hidden><div class="clockline">07:32 – 08:30　·　58 秒</div><div class="promptline">指绿色基线，再分别沿红线和蓝线看后半程</div><p>最后看一组故意引入错误奖励的实验。绿色是清洗过的代码题。红色这组加入了测试太弱的题，程序有问题也能通过。这叫假阳性。刚开始红线和绿线一起往上走，中途却突然跌到四十二分左右。</p><p>蓝色这组加入了连正确参考解都通不过的题。模型明明做对了，却拿不到奖励。这叫假阴性。蓝线到四十九分附近就很难再进步，绿线却继续涨到五十二分。</p><p>这就是为什么要筛题、分难度、查奖励。我们做工具调用时，也要问两件事。错误操作会不会拿高分？正确做法会不会被误判？</p></aside>
+<aside hidden><div class="clockline">07:37 – 08:36　·　59 秒</div><div class="promptline">先看左图数学教师的虚线，再讲右下方独立的偏好实验</div><p>第二代的任务更多了，光调顺序还是会掉分。比如推理变短了，数学题反而做差了。</p><p>作者从同一条训练流程里，挑出每个领域表现最好的检查点当老师。这叫多领域在线策略蒸馏，简称 MOPD。学生自己写答案。老师读到回答的每个位置，都会给出下一个词的概率分布。学生通过反向 KL 向老师学习，推理中间也能得到反馈。</p><p>左图是数学实验，蓝线在大约三十步时回到九十二分，达到了虚线所示的教师水平。右下角是另一组偏好实验。难题得分从 71.5 起步，蒸馏五十二步达到 85.5。常规偏好训练一百六十步是 80.7。</p></aside>
 </section>
 
 <section class="slide divider d3" data-title="三篇论文的训练方法">
 <div class="dv-left"><div class="dv-no">03</div><div class="dv-of">PART 3 / 4</div></div>
-<div class="dv-right"><h1>三篇论文的训练方法</h1><p class="dv-q">哪些任务一起练？从 SFT 的工具模板、GRPO 的有效样本，讲到跨域回放与多教师蒸馏。</p><div class="dv-items"><a href="#slide-14"><span class="dv-pg">P14</span><b>流程与任务分组</b></a><a href="#slide-15"><span class="dv-pg">P15</span><b>SFT 与工具模板</b></a><a href="#slide-16"><span class="dv-pg">P16</span><b>GRPO 与有效样本</b></a><a href="#slide-17"><span class="dv-pg">P17</span><b>MOPD 与旧任务回放</b></a></div></div>
-<aside hidden><div class="clockline">08:30 – 08:42　·　12 秒</div><div class="promptline">进入方法部分</div><p>下面重点看四个问题。哪些任务可以一起练？训练前，模型得先学会什么？哪些样本能提供学习信号？旧能力回退了怎么办？</p></aside>
+<div class="dv-right"><h1>三篇论文的训练方法</h1><p class="dv-q">哪些任务一起练？从 SFT 的工具模板、GRPO 的有效样本，讲到跨域回放与多教师蒸馏。</p><div class="dv-items"><a href="#slide-18"><span class="dv-pg">P18</span><b>流程与任务分组</b></a><a href="#slide-19"><span class="dv-pg">P19</span><b>SFT 与工具模板</b></a><a href="#slide-20"><span class="dv-pg">P20</span><b>GRPO 与有效样本</b></a><a href="#slide-21"><span class="dv-pg">P21</span><b>MOPD 与旧任务回放</b></a></div></div>
+<aside hidden><div class="clockline">08:36 – 08:48　·　12 秒</div><div class="promptline">进入方法部分</div><p>下面重点看四个问题。哪些任务可以一起练？训练前，模型得先学会什么？哪些样本能提供学习信号？旧能力回退了怎么办？</p></aside>
 </section>
 <section class="slide topic" data-title="流程与任务分组">
 <div class="kicker">3. 训练方法　·　流程与任务分组</div>
-<div class="source"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · §3 ↗</a>　<a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade · §4 ↗</a>　<a href="https://arxiv.org/pdf/2603.19220" target="_blank" rel="noopener">Cascade 2 · §4.1–4.3 ↗</a></div>
+<div class="source"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · §3 / Table 4 ↗</a>　<a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade · §4 ↗</a>　<a href="https://arxiv.org/pdf/2603.19220" target="_blank" rel="noopener">Cascade 2 · §4.1–4.3 ↗</a></div>
 <h1 class="title">三篇论文怎样决定<em>哪些任务一起练</em></h1>
 <div class="sub">生成长度和验证耗时差异大，拆开可以减少等待。任务兼容、耗时接近时，第二代也在一个阶段内混训。</div>
 <div class="body">
-<div class="stack"><div class="stack-bar"><button class="tab">三代训练顺序</button><button class="tab">验证成本与长度</button><button class="tab">Cascade 流程原图</button><button class="tab">Cascade 2 多领域 RL 混合比例</button></div><div class="panels">
+<div class="stack"><div class="stack-bar"><button class="tab">三代训练顺序</button><button class="tab">AceReason 先数学后代码</button><button class="tab">验证成本与长度</button><button class="tab">Cascade 流程原图</button><button class="tab">Cascade 2 多领域 RL 混合比例</button></div><div class="panels">
 <div class="panel"><div class="tbl "><table><thead><tr><th>研究</th><th>训练起点</th><th>强化学习阶段，按先后排列</th></tr></thead><tbody>
 <tr><td>AceReason<br>2025.05</td><td>R1-Distill-Qwen<br>7B / 14B</td><td>数学 8K → 24K　→　代码 24K → 32K　→　数学 32K</td></tr>
 <tr><td>Cascade<br>2025.12</td><td>Qwen3-Base<br>两阶段 SFT</td><td>偏好对齐 → 指令遵循 → 数学 → 代码 → 软件工程</td></tr>
 <tr><td>Cascade 2<br>2026.03</td><td>Nemotron-3-Nano<br>单阶段 SFT</td><td>指令遵循 → <strong style="color:#b34a15">多领域 RL</strong> → MOPD → 偏好对齐<br>→ 长上下文 → 代码 → 软件工程</td></tr></tbody></table></div><div class="strip"><div><b>3.9 秒</b><span>AceReason 验证 1,024 条数学答案</span></div><div><b>552.4 秒</b><span>验证同样数量的代码答案</span></div><div><b>约 142 倍</b><span>该实验中两类任务的验证耗时差</span></div></div></div>
+<div class="panel"><div class="tbl num"><table><thead><tr><th>AceReason</th><th>数学 RL 后</th><th>代码 RL 后</th><th>数学分变化</th><th>同期 LCB v5 变化</th></tr></thead><tbody>
+<tr><td>7B · AIME 2024</td><td>65.9</td><td>66.9</td><td>+1.0</td><td>44.4 → 51.8</td></tr>
+<tr><td>7B · AIME 2025</td><td>52.5</td><td>51.7</td><td>−0.8</td><td>44.4 → 51.8</td></tr>
+<tr><td>14B · AIME 2024</td><td>76.6</td><td>75.7</td><td>−0.9</td><td>58.6 → 61.1</td></tr>
+<tr><td>14B · AIME 2025</td><td>63.4</td><td>63.9</td><td>+0.5</td><td>58.6 → 61.1</td></tr></tbody></table></div><div class="eq">两个规模的代码得分都上升，四项数学成绩的变化均在 ±1 分内。</div></div>
 <div class="panel"><div class="strip"><div><b>3.9 秒</b><span>数学答案验证 / 1,024 条</span></div><div><b>552.4 秒</b><span>代码测试执行 / 1,024 条</span></div><div><b>约 142 倍</b><span>AceReason 报告的耗时差</span></div></div><div class="tbl"><table><thead><tr><th>Cascade 阶段</th><th>验证方式</th><th>训练长度示例</th><th>分开后能调整什么</th></tr></thead><tbody>
 <tr><td>RLHF</td><td>奖励模型比较回答质量</td><td>12K 输出</td><td>鼓励简洁，限制过长回答</td></tr>
 <tr><td>IF-RL</td><td>规则检查格式和内容约束</td><td>8K–16K 输出</td><td>按约束类型调整奖励</td></tr>
@@ -215,7 +245,7 @@
 </div></div>
 </div>
 <div class="takeaway"><span>要点</span><div>Cascade 2 在多领域 RL 阶段混合训练三类任务。该阶段的训练数据中，STEM 选择题约占 55%，工具调用占 30%，结构化输出占 15%。</div></div>
-<aside hidden><div class="clockline">08:42 – 09:52　·　70 秒</div><div class="promptline">切到“Cascade 2 多领域 RL 混合比例”，从橙色阶段往下指到比例条</div><p>先看底下两个数。AceReason 验证一千零二十四条数学答案，大约用四秒。同样数量的代码答案，要跑五百多秒。如果在同步训练里把它们混在一批，快的那一组就得等最慢的样本。</p><p>所以第一篇把数学和代码拆开练，第一代 Cascade 扩成五个阶段。再看第二代，指令遵循之后，橙色这一步叫多领域强化学习。下面的比例条只展开这一步。把这个阶段的训练数据看作百分之百，理工科选择题约占百分之五十五，工具调用占百分之三十，结构化输出占百分之十五。</p><p>三类任务的生成长度和验证时间接近，相关评测也一起提高了。我们分组前，也可以先量一量每类请求要生成多久、等工具多久。</p></aside>
+<aside hidden><div class="clockline">08:48 – 09:52　·　64 秒</div><div class="promptline">先看三代顺序，切到“AceReason 先数学后代码”，再讲验证成本与 Cascade 2 的混合比例</div><p>先看三代训练顺序，再看 AceReason 先练数学、后练代码的结果。代码训练后，7B 的 LiveCodeBench v5 从 44.4 升到 51.8，14B 从 58.6 升到 61.1。两个模型各测两套 AIME，四项数学成绩的变化都在一分以内。为什么拆开练？验证同样多的答案，数学约四秒，代码要九分多钟，同步混训就要互相等待。</p><p>所以第一篇把数学和代码拆开练，第一代 Cascade 扩成五个阶段。再看第二代，指令遵循之后，橙色这一步叫多领域强化学习。下面的比例条只展开这一步。把这个阶段的训练数据看作百分之百，理工科选择题约占百分之五十五，工具调用占百分之三十，结构化输出占百分之十五。</p><p>三类任务的生成长度和验证时间接近，相关评测也一起提高了。我们分组前，也可以先量一量每类请求要生成多久、等工具多久。</p></aside>
 </section>
 <section class="slide topic" data-title="SFT 与工具模板">
 <div class="kicker">3. 训练方法　·　SFT 与工具模板</div>
@@ -276,63 +306,119 @@
 </section>
 <section class="slide divider d4" data-title="小爱多场景混合训练">
 <div class="dv-left"><div class="dv-no">04</div><div class="dv-of">PART 4 / 4</div></div>
-<div class="dv-right"><h1>小爱多场景混合训练</h1><p class="dv-q">先构造并分组训练样本，再安排课程和 RL 顺序。</p><div class="dv-items"><a href="#slide-19"><span class="dv-pg">P19</span><span><b>数据构造与课程学习</b><span class="dv-desc">按原业务领域或按跨场景能力构造样本，再按难度与长度排课。</span></span></a><a href="#slide-20"><span class="dv-pg">P20–21</span><span><b>第一步　多领域 SFT</b><span class="dv-desc">跨数据集去重，消除相互矛盾的要求，再筛选完整示范。</span></span></a><a href="#slide-22"><span class="dv-pg">P22–25</span><span><b>第二步　多领域 RL</b><span class="dv-desc">先检查验证器是否会误奖，再用单领域试训和交叉评测确定顺序。</span></span></a><a href="#slide-26"><span class="dv-pg">P26</span><span><b>第三步　MOPD</b><span class="dv-desc">选取各领域的最佳检查点，恢复退化的能力，争取超过历史最好成绩。</span></span></a></div></div>
-<aside hidden><div class="clockline">12:32 – 12:54　·　22 秒</div><div class="promptline">指向两种数据构造方式，再顺着三步训练往下讲</div><p>回到小爱。先讲训练样本怎么构造，可以沿用原业务领域，也可以按跨场景能力分组。接着安排课程，再看怎么去重、验证奖励、确定领域训练顺序和做蒸馏。</p></aside></section><section class="slide topic training-plan" data-part="数据构造与课程学习" data-title="数据构造与课程学习">
-<div class="kicker">4.1　数据构造与课程学习</div><div class="source"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2505.16400#page=6">AceReason · §3.2.2 ↗</a></div>
-<h1 class="title">先构造训练数据，<em>再按难度与长度排课</em></h1>
-<div class="sub">同一条样本可同时标注业务领域和所需能力。构造数据时，可选其中一个维度组织样本。</div>
-<div class="body"><div class="stack"><div class="stack-bar"><button class="tab">数据构造与排课</button><button class="tab">跨场景迁移与冲突</button></div><div class="panels"><div class="panel"><div class="row lesson data-grouping"><article class="card"><h3>按原业务领域构造</h3><p>沿用车控、产品问答、导航等原 domain。按各域的业务流程、工具和规则构造样本，覆盖常见请求和边界情况。</p></article><article class="card"><h3>按能力构造</h3><p>围绕下表五项能力跨领域取样。例如为“追问与消歧”构造同名设备、同名地点等多轮样本。</p></article></div><div class="tbl ability-list"><table><thead><tr><th>五项能力</th><th>先练简单任务</th><th>再练复杂任务</th></tr></thead><tbody><tr><td>意图识别与路由</td><td>区分“怎么开”和“帮我开”</td><td>结合转写错误和上文判断意图，超出能力时调用 dispatch</td></tr><tr><td>通用知识问答</td><td>常识问答和简短闲聊</td><td>回答“今天上海迪士尼人多吗”，先查证再说明依据</td></tr><tr><td>工具调用</td><td>给定唯一设备，填对动作参数</td><td>先查设备，再用返回的 ID 控制指定灯带</td></tr><tr><td>工具结果理解</td><td>根据明确的成功回执回答</td><td>区分空列表、查询超时和已受理，必要时继续查状态</td></tr><tr><td>缺失信息追问与多候选消歧</td><td>缺房间就问房间</td><td>候选同名时追问，用户改口后更新目标并完成操作</td></tr></tbody></table></div><div class="row lesson"><article class="card"><h3>SFT　按示范长度排课</h3><p>先用短示范练基本动作，再加入多轮示范。</p></article><article class="card"><h3>RL　逐步放宽生成上限</h3><p>先练短轨迹，再放宽 Token 上限，加入多步任务。</p></article></div></div><div class="panel"><div class="row grow skill-compare"><div class="tbl matrix"><table><thead><tr><th>五项能力</th><th>训练样例</th></tr></thead><tbody><tr><td>意图识别与路由</td><td>区分问方法和要求操作，超出能力时调用 dispatch。</td></tr><tr><td>通用知识问答</td><td>闲聊自然接话，问今天的客流先查当日资料。</td></tr><tr><td>工具调用</td><td>播放歌曲选对版本，设置提醒填对时间。</td></tr><tr><td>工具结果理解</td><td>区分查询超时和空结果，核实设备是否真的关闭。</td></tr><tr><td>缺失信息追问与多候选消歧</td><td>缺房间就问房间，同名地点按地址区分。</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th>任务之间的关系</th><th>小爱场景中的例子</th></tr></thead><tbody>
-<tr><td>两个任务共享有用技能</td><td>选同名联系人和选同名地点都要先消歧</td></tr>
-<tr><td>新任务几乎用不到旧技能</td><td>播放歌曲很少涉及车型与版本核实</td></tr>
-<tr><td>两类任务的目标相反</td><td>把询问操作方法误当作要求执行</td></tr></tbody></table></div></div>
-<div class="eq">同一项能力可以跨场景评测。例如用厨房灯训练消歧，再看模型能否选对同名地点和联系人。</div></div></div></div></div>
-<div class="takeaway"><span>排课原则</span><div>难度参考任务通过率，长度按 Token 数计。像“还是换回刚才那个”这类短而难的样本也放进进阶阶段。</div></div>
-<aside hidden><div class="clockline">12:54 – 14:24　·　90 秒</div><div class="promptline">先讲两种数据构造方式，再用关灯任务说明如何排课</div><p>构造训练数据有两种方式。第一种沿用原来的业务域，比如车控、产品问答、导航。按各域的流程和工具准备样本，覆盖常见请求和边界情况。</p><p>第二种按能力构造。比如要练追问和消歧，就把同名设备、同名地点放在一起，示范该问什么、拿到答案后怎么继续。一条样本可以同时标业务域和能力，方便按两种方式取样和评测。</p><p>样本分好组以后再排课。以关灯为例，先给定一盏灯，练选工具和填参数，再让模型自己查设备、处理多个候选和用户改口。SFT 先用短示范，再加多轮对话。RL 可以参考 AceReason，从短轨迹开始，逐步放宽生成上限，再加入多步任务。</p><p>难度参考任务通过率，长度看 Token 数。“还是换回刚才那个”很短，但得结合上文找目标，也要放进进阶阶段。接下来看看样本混在一起时，怎么去重和解决标注冲突。</p></aside></section>
-<section class="slide topic training-plan" data-part="第一步　多领域 SFT" data-title="数据构造与跨集去重">
-<div class="kicker">4.2　第一步　多领域 SFT　·　数据构造与跨集去重</div>
-<h1 class="title">指令遵循和偏好对齐里，<em>同一请求只保留一份</em></h1>
-<div class="sub">构造训练集时，先找出两个数据集中的相似 Prompt，再核对对话历史、工具状态、用户要求和评分规则。</div>
-<div class="body"><div class="overlap"><p>同一请求</p><b>“用一句话告诉我，怎么打开座椅加热？”</b></div><div class="row lesson"><article class="card"><h3>指令遵循数据</h3><p>要求只用一句话。简短、准确的回答符合约束。</p></article><article class="card"><h3>偏好对齐数据</h3><p>如果标注者更偏爱分步详解，同一条简短回答反而会被扣分。</p></article></div><div class="tbl prompt-pairs"><table><thead><tr><th>对照完整上下文</th><th>如何取舍</th><th>处理示例</th></tr></thead><tbody><tr><td>语义相同，奖励方向冲突</td><td>只保留与用户要求一致的一条</td><td>保留“一句话”的指令样本，移除偏好集中鼓励长答的近重复样本</td></tr><tr><td>语义与目标都相同</td><td>合并重复样本，只留高质量版本</td><td>两条都要求简答，选车型明确、依据可靠的一条</td></tr><tr><td>措辞相似，真实意图不同</td><td>保留两条，成对训练</td><td>“怎么打开”需要解释，“帮我打开”需要执行</td></tr></tbody></table></div></div>
-<div class="takeaway"><span>入库检查</span><div>同一请求的不同改写要分在同一组，整组进入训练集或评测集，避免近重复样本泄漏到评测中。</div></div>
-<aside hidden><div class="clockline">14:24 – 15:44　·　80 秒</div><div class="promptline">对照一句话和分步详解，最后强调两类不能合并的请求</div><p>构造数据时，先把指令遵循和偏好对齐两个集合放在一起查重。举个例子，用户说“用一句话告诉我，怎么打开座椅加热”。</p><p>在指令遵循里，模型一句话说清楚就能得分。假设偏好数据里也有几乎相同的请求，标注者却因为另一份回答讲得更详细，给了那份长答案更高的分。这就给同一种行为发了两个相反的信号。</p><p>这种情况下，保留符合用户明确要求的指令样本，把偏好集里相冲突的那条去掉。如果目标本来就一致，选一条依据更可靠的也就够了。</p><p>但相似度只能帮我们找出候选。开场那两句，“怎么打开”和“帮我打开”，看起来只差几个字，实际动作完全不同。这样的对照要保留。筛数据时还要看上文和工具状态，避免把有用的差别一并删掉。</p></aside></section>
-<section class="slide topic training-plan" data-title="示范数据的质量">
+<div class="dv-right"><h1>小爱多场景混合训练</h1><p class="dv-q">从 IL mini 的七个业务领域和 IL-chat 的八种交互能力，看混训时如何兼顾各项表现。</p><div class="dv-items"><a href="#slide-23"><span class="dv-pg">P23–24</span><span><b>业务场景与能力划分</b><span class="dv-desc">先看两组数据覆盖的场景，再看 IL mini 如何按能力分组。</span></span></a><a href="#slide-25"><span class="dv-pg">P25–26</span><span><b>第一步　多领域 SFT</b><span class="dv-desc">核对相似请求的意图和场景，合并重复样本，再筛选完整示范。</span></span></a><a href="#slide-27"><span class="dv-pg">P27–29</span><span><b>第二步　多领域 RL</b><span class="dv-desc">先检查验证器是否会误奖，再用单领域试训和交叉评测确定顺序。</span></span></a><a href="#slide-30"><span class="dv-pg">P30</span><span><b>第三步　MOPD</b><span class="dv-desc">选取各领域的最佳检查点，恢复退化的能力，争取超过历史最好成绩。</span></span></a></div></div>
+<aside hidden><div class="clockline">12:32 – 12:54　·　22 秒</div><div class="promptline">先介绍两组业务数据，再引出训练和回测</div><p>回到小爱。先看 IL mini 覆盖哪些业务，再看 IL-chat 需要哪些交互能力。接下来讨论怎样选数据、安排训练顺序，以及怎样发现和补回退化的能力。</p></aside></section>
+<section class="slide topic il-scenes" data-part="业务场景与能力划分" data-title="IL mini 与 IL-chat · 小爱的多场景数据">
+<div class="kicker">4.1　小爱多场景混合训练</div>
+<h1 class="title">小爱的训练数据<em>天然覆盖多种场景</em></h1>
+<div class="body il-overview">
+<article><header><p>7 个业务领域</p><h2>IL mini</h2></header><ul><li>内容</li><li>智能家居</li><li>系统控制</li><li>通用问答</li><li>导航</li><li>产品问答</li><li>工具</li></ul></article>
+<article><header><p>8 种交互能力</p><h2>IL-chat</h2></header><ul><li>基础对话</li><li>情绪表达</li><li>方言与音色</li><li>方言 × 情绪</li><li>节奏打断</li><li>无意义打断</li><li>记忆与用户状态</li><li>交互话术</li></ul></article>
+</div>
+<div class="takeaway"><span>混训问题</span><div>怎样让多个领域的能力一起提升，同时保住已经学会的能力？</div></div>
+<aside hidden><div class="clockline">12:54 – 13:20　·　26 秒</div><div class="promptline">先指左栏的业务领域，再指右栏的交互能力</div><p>小爱既要能放歌、关灯、导航，也要能听懂用户中途改口，按要求切换方言和语气。IL mini 展示的是业务覆盖面，IL-chat 展示的是对话需要的能力。把这些任务放在一起训练，怎样让多个领域同时提升，又保住原有能力？</p></aside></section>
+<section class="slide topic" data-title="IL mini 也可以按能力划分">
+<div class="kicker">4.1　小爱多场景混合训练</div>
+<h1 class="title">IL mini 也可以<em>按能力划分</em></h1>
+<div class="sub">建议保留业务场景标签，再给样本标上完成请求所需的一项或多项能力。下面用智能家居和导航作对照。</div>
+<div class="body"><div class="tbl compact"><table><thead><tr><th>五项能力</th><th>模型要学会什么</th><th>智能家居</th><th>导航</th></tr></thead><tbody><tr><td>意图识别与路由</td><td>区分询问和执行</td><td>“怎么开灯？”要讲操作方法。“帮我开灯”要控制设备。</td><td>“怎么去机场？”要介绍路线。“开始导航”要启动导航。</td></tr><tr><td>通用知识问答</td><td>解释概念</td><td>“灯的色温是什么意思？”解释色温与冷暖光的关系。</td><td>“什么是途经点？”解释它和终点的区别。</td></tr><tr><td>工具调用</td><td>选择工具、填对参数</td><td>“把卧室灯调到三成亮。”选中卧室灯，将亮度设为 30%。</td><td>“去机场，避开收费路段。”将目的地和避收费偏好传给路线工具。</td></tr><tr><td>工具结果理解</td><td>根据返回状态作答</td><td>关灯指令返回“已受理”，先查设备状态，再确认灯是否已关。</td><td>地点搜索返回空列表，提示未找到。若查询超时，则说明查询未完成。</td></tr><tr><td>缺失信息追问与多候选消歧</td><td>补全信息、确认目标</td><td>两盏设备都叫“台灯”，追问“开卧室的，还是书房的？”</td><td>搜到两家“青禾书店”，追问“去人民路店，还是湖滨路店？”</td></tr></tbody></table></div></div>
+<div class="takeaway"><span>为什么要这样做？</span><div>上一个能力作为下一个能力的基础，训练之前的能力，也能对后面的能力有正向作用。</div></div>
+<aside hidden><div class="clockline">13:20 – 14:24　·　64 秒</div><div class="promptline">横向读同一项能力的两个场景，再串起一次开灯请求</div><p>IL mini 可以按五项能力标数据。先看用户是问“怎么开灯”，还是要小爱开灯，这一步是意图识别与路由。如果用户问灯的色温是什么意思，就用通用知识问答来解释。要是用户让小爱开台灯，家里又有两盏同名台灯，就要先追问房间，再用设备 ID 调用工具。工具返回“已受理”，还得查状态，才能告诉用户灯亮了没有。导航也一样：搜到两家同名门店要追问，选定后再规划路线。同一条请求可以练到多项能力，同一项能力也可以在多个业务场景里回测。</p></aside></section>
+<section class="slide topic prompt-cleaning" data-part="第一步　多领域 SFT" data-title="数据清洗 · 区分意图与场景">
+<div class="kicker">4.2　第一步　多领域 SFT　·　数据清洗</div>
+<h1 class="title">清洗相似 Prompt，<em>先区分意图和场景</em></h1>
+<div class="sub">两条样本要求模型做出不同回答时，先检查输入里有没有足够的信息，让模型知道该怎么答。</div>
+<div class="body cleaning-cases">
+<article class="cleaning-case intent-case"><header><p>措辞相近，意图不同</p><h2>座椅加热</h2></header>
+<dl><dt>产品问答</dt><dd><strong>“座椅加热按钮在哪儿？”</strong><p>根据车型说明按钮位置。</p></dd>
+<dt>系统控制</dt><dd><strong>“帮我打开座椅加热。”</strong><p>调用车控工具开启加热。</p></dd></dl>
+<div class="cleaning-rule"><h3>合并近重复样本</h3><p>场景、意图相同的近重复 Prompt，只留一条标注正确的示范。问位置和要求执行分别保留。</p></div></article>
+<article class="cleaning-case context-case"><header><p>同一句话，场景不同</p><h2>“打开空调”</h2></header>
+<dl><dt>车载场景</dt><dd><strong>本车空调</strong><p>目标明确，调用车控工具打开空调。</p></dd>
+<dt>家居场景</dt><dd><strong>客厅和卧室各有一台空调</strong><p>用户没指定房间，先问“开客厅的，还是卧室的？”</p></dd></dl>
+<div class="cleaning-rule"><h3>用 system prompt 补全场景</h3><p>例如写明“当前为车载场景”，或“当前为家居场景，可控空调在客厅和卧室”。</p></div></article>
+</div>
+<aside hidden><div class="clockline">14:24 – 15:44　·　80 秒</div><div class="promptline">先对比两句座椅加热请求，再遮住场景读一遍“打开空调”</div><p>清洗 IL mini 的训练数据时，可以先把相似的请求放在一起看。判断两条能不能合并，要问两个问题：用户想做什么？模型从输入中能看见哪些场景信息？</p><p>先看座椅加热。“按钮在哪儿”是产品问答，需要根据车型说明位置。“帮我打开”是系统控制，要调用车控工具。两句话都提到座椅加热，却各自给出了明确的意图，应分别保留。</p><p>再看“打开空调”。如果训练输入只有这四个字，一条示范直接开车载空调，另一条却追问房间，模型看不出为什么。可以在 system prompt 里写明是车载还是家居场景。家居场景里，如果客厅和卧室各有一台空调，用户又没指定房间，就追问要开哪台。</p><p>最后再去重。同一场景、同一意图的近重复请求，核对标注后保留一条可靠示范。如果两种回答各有适用条件，就把这些实际可用的条件补进输入，再保留各自的样本。</p></aside></section>
+<section class="slide topic training-plan sft-length" data-title="示范数据的质量">
 <div class="kicker">4.2　第一步　多领域 SFT　·　示范数据的质量</div>
 <h1 class="title">先做多领域 SFT，<em>优先保证示范质量</em></h1>
 <div class="sub">七个领域共用一个起点。保留线上系统提示和工具协议，用完整对话示范回答、交接、执行与追问。</div>
-<div class="body"><div class="row grow"><div class="scene v2"><div><b>关掉厨房的灯</b><p>同一指令，四种情形</p></div></div><div class="col grow" style="flex:2.8"><div class="tbl "><table><thead><tr><th>查询结果或上下文</th><th>高质量示范</th><th>应剔除的错误示范</th></tr></thead><tbody><tr><td>仅有一盏，允许执行</td><td>直接关闭，核对设备状态</td><td>仍让用户选择，或未执行就报成功</td></tr><tr><td>吸顶灯和灯带，目标不明</td><td>先问哪盏，用户选灯带后只关灯带</td><td>默认关闭第一个，或问完就结束</td></tr><tr><td>两盏，用户补充“都关掉”</td><td>关闭两盏，分别确认结果</td><td>仍追问要关哪一盏</td></tr><tr><td>查询超时</td><td>按规则重试或说明暂时无法确认</td><td>把超时解读成没有设备</td></tr></tbody></table></div></div></div><div class="eq">入库前核对用户意图、工具参数、真实回执与最终答复。去重后按任务模板划分训练集和评测集。</div></div>
+<div class="body"><div class="row grow"><div class="scene v2"><div><b>关掉厨房的灯</b><p>同一指令，四种情形</p></div></div><div class="col grow" style="flex:2.8"><div class="tbl "><table><thead><tr><th>查询结果或上下文</th><th>高质量示范</th><th>应剔除的错误示范</th></tr></thead><tbody><tr><td>仅有一盏，允许执行</td><td>直接关闭，核对设备状态</td><td>仍让用户选择，或未执行就报成功</td></tr><tr><td>吸顶灯和灯带，目标不明</td><td>先问哪盏，用户选灯带后只关灯带</td><td>默认关闭第一个，或问完就结束</td></tr><tr><td>两盏，用户补充“都关掉”</td><td>关闭两盏，分别确认结果</td><td>仍追问要关哪一盏</td></tr><tr><td>查询超时</td><td>按规则重试或说明暂时无法确认</td><td>把超时解读成没有设备</td></tr></tbody></table></div></div></div><div class="length-plan"><article><h3>IL mini · 按业务与能力取样</h3><p>问题和回答的长度差别不大，可将不同长度的示范放在一起训练。</p></article><article><h3>IL-chat · 可按上下文长度做两阶段 SFT</h3><p><b>① 短上下文</b>　用最近一两轮练接话与追问。<br><b>② 长上下文</b>　从第一阶段继续训练，用多轮历史练记忆与指代。</p></article></div><div class="eq">入库前核对用户意图、工具参数、真实回执与最终答复。去重后按任务模板划分训练集和评测集。</div></div>
 <div class="takeaway"><span>质量检查</span><div>工具样本回放核验状态，问答样本核对来源与时效，冲突标注先复审。保存 SFT 检查点和各领域基线分数。</div></div>
-<aside hidden><div class="clockline">15:44 – 16:40　·　56 秒</div><div class="promptline">对比一盏、两盏和用户要求全部关闭的三行</div><p>去重之后，第一步用高质量数据做多领域监督微调。所有领域都保留线上系统提示和工具协议。</p><p>以厨房灯为例，只有一盏且允许执行，就直接关。查到两盏、目标不明确，就问是哪盏。用户回答灯带以后，示范要一直写到控制完成并核对状态。如果用户已经明确说两盏都关，再问一次反而是错的。</p><p>同样的请求，换一个设备列表，正确动作就变了。入库前要把对话、参数、回执和最终答复一起核对。最后保存 SFT 模型，测好七个领域的起点。</p></aside></section><section class="slide topic training-plan" data-part="第二步　多领域 RL" data-title="Verify 与假阳性">
-<div class="kicker">4.3　第二步　多领域 RL　·　Verify 与假阳性</div><div class="source"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2505.16400#page=13">AceReason · §4.3.6 · Fig. 5 ↗</a></div>
-<h1 class="title">先校准 LLM 裁判，<em>别让错误操作拿到正奖励</em></h1>
-<div class="sub">数学可核对答案，代码可跑测试，验证仍可能出错。AceReason 混入弱测试后，错误代码也能得奖，测试集准确率在训练中途骤降。</div>
-<div class="body"><div class="steps verdict"><div><b>① 工具回执</b><span>关灯请求已受理，设备状态待确认</span></div><i>→</i><div><b>② 助手回答</b><span>“厨房的灯已经关了。”</span></div><i>→</i><div><b>③ 裁判误判为成功</b><span>反复得到正奖励，模型可能学会提前报成功</span></div></div><div class="tbl judge-checks"><table><thead><tr><th>怎么验证</th><th>交给谁判断</th><th>给奖励前检查什么</th></tr></thead><tbody><tr><td>工具动作与结果</td><td>规则和环境状态</td><td>核对目标 ID、参数和最终状态。未确认关闭，不能给完成奖励</td></tr><tr><td>问答质量与表达</td><td>LLM as Judge</td><td>给裁判看用户要求、证据和完整调用记录。表达流畅不能抵消事实错误</td></tr><tr><td>裁判本身是否可靠</td><td>人工复核的独立测试集</td><td>加入错设备、超时却报成功等反例。按场景统计假阳性，超标先修裁判</td></tr></tbody></table></div><div class="eq">假阳性率 = 被裁判判对的错误样本数 ÷ 人工确认的全部错误样本数</div></div>
-<div class="takeaway"><span>验收</span><div>先用人工标注校准 LLM 裁判，再接入 RL。训练中持续抽查高奖励样本，发现误奖要修正规则，并重测假阳性率。</div></div>
-<aside hidden><div class="clockline">16:40 – 18:16　·　96 秒</div><div class="promptline">读关灯回执和助手回答，再指假阳性率的分母</div><p>第二步做强化学习之前，我们得先验证负责打分的裁判。最怕的一种错叫假阳性，模型明明做错了，裁判却判它做对，还给了正奖励。</p><p>数学可以核对参考答案，代码有测试用例，比开放式对话容易验证。但前面第十二页的实验已经说明，测试太弱，错误代码也能通过。这样的奖励反复出现，训练到中途，测试集准确率就突然掉了下来。</p><p>换成小爱。工具只说“已受理”，助手却回答“厨房的灯已经关了”。如果大模型裁判只看最后一句，可能觉得回答简洁、自然，就给了高分。模型学到的就是，不必等设备确认也能得奖。</p><p>所以先用规则检查目标、参数和最终状态。需要判断解释是否准确、表达是否合适时，再让大模型结合完整记录打分。</p><p>怎么验证裁判？举个假设的例子，人工确认一百条错误样本，裁判放过五条，假阳性率就是百分之五。这个分母是实际做错的样本。训练前要分场景校准，训练中还得持续抽查高分回答，看有没有新的误奖。</p></aside></section>
-<section class="slide topic training-plan" data-title="单领域试训与交叉评测">
+<aside hidden><div class="clockline">15:44 – 16:40　·　56 秒</div><div class="promptline">先对照关灯示范，再顺着 IL-chat 的两个阶段讲</div><p>先用高质量示范做多领域 SFT，保留线上系统提示和工具协议。以关厨房灯为例，只有一盏就直接关。有两盏时先追问。用户如果已经说了“都关掉”，就关两盏并分别核对结果。</p><p>再看训练安排。IL mini 的问题和回答长度差别不大，可以按业务和能力取样一起练。IL-chat 可以按模型回答前看得到的对话长度分两阶段训练。</p><p>第一阶段只用最近一两轮就能答好的样本，练好接话和追问。第二阶段从同一个检查点继续，加入需要回看多轮历史的样本，例如用户说“还是刚才那个”，要找回更早提过的对象。</p></aside></section><section class="slide topic prompt-cleaning" data-part="第二步　多领域 RL" data-title="奖励验证 · 操作结果与用户偏好">
+<div class="kicker">4.3　第二步　多领域 RL　·　奖励验证</div>
+<h1 class="title">工具操作看结果，<em>开放对话看用户偏好</em></h1>
+<div class="sub">先确定判分依据：操作是否成功可以查设备状态，回答是否合意还取决于这位用户想要什么。</div>
+<div class="body cleaning-cases">
+<article class="cleaning-case"><header><p>IL mini · 工具操作</p><h2>别让错误操作拿到正奖励</h2></header>
+<dl><dt>完成条件</dt><dd><strong>“关掉厨房的灯。”</strong><p>目标 ID 是厨房灯，参数是“关闭”，设备最终状态确认已关，才给完成奖励。</p></dd>
+<dt>误奖反例</dt><dd><strong>回执只说“已受理”</strong><p>助手却说“已经关了”。此时状态未确认，不能判成功。关错设备同样不能得分。</p></dd></dl>
+<div class="cleaning-rule"><h3>先定规则，再测误奖</h3><p>用人工确认的错误操作测试规则，统计其中被误判为成功的比例。</p></div></article>
+<article class="cleaning-case context-case"><header><p>IL-chat · 开放对话</p><h2>同一句回答，偏好评分可以不同</h2></header>
+<dl><dt>同一段对话</dt><dd><strong>“今天汇报没讲好。”</strong><p>助手回答：“先挑最卡的一段，明天练三遍。”</p></dd>
+<dt>两种偏好</dt><dd><strong>想听建议，还是想先被安慰？</strong><p>想要建议的用户可能给高分。希望先被理解的用户可能觉得生硬，给低分。</p></dd></dl>
+<div class="cleaning-rule"><h3>让奖励模型看到用户偏好</h3><p>评分时提供用户明示的偏好或相关对话历史。偏好未知时，单看回答很难判定误奖，可结合用户反馈复核。</p></div></article></div>
+<aside hidden><div class="clockline">16:40 – 18:16　·　96 秒</div><div class="promptline">先问灯是否真的关了，再用同一句回答对照两种偏好</div><p>设计奖励，先问一句：我们手里有什么证据可以判分？IL mini 的工具任务可以查实际动作和设备状态。IL-chat 的开放回答还要看这位用户希望怎样交流。</p><p>举关厨房灯的例子。事先写清楚成功条件：目标设备是厨房灯，调用参数是关闭，执行后的设备状态也是关闭。三项都核对通过，再给完成奖励。关错灯是错误操作。回执只有“已受理”时，状态仍未确认，这时说“已经关了”也不能拿到成功奖励。</p><p>校验这条规则时，特意把错设备、错参数、超时却报成功的反例放进去。用人工确认的错误样本做分母，计算其中有多少被误奖，才能看出规则有没有把错误操作放过去。</p><p>再看 IL-chat。两位用户同样说“今天汇报没讲好”，助手同样回答“先挑最卡的一段，明天练三遍。”想听改进建议的人可能觉得具体、有用。希望先被理解的人可能觉得这句话太生硬。同一句话，在这两种偏好下，奖励可以不同。</p><p>所以给奖励模型打分时，也要给它看用户明确表达过的偏好或相关对话历史。如果不知道这位用户想要建议还是安慰，单看回答很难断言高分是不是误奖。可以标出这种不确定性，再结合用户反馈复核。</p></aside></section>
+<section class="slide topic order-probe" data-title="单领域试训与交叉评测">
 <div class="kicker">4.3　第二步　多领域 RL　·　单领域试训与交叉评测</div>
-<h1 class="title">每个模型只练一个领域，<em>再测全部领域</em></h1>
-<div class="sub">小爱拟做 7 × 7 交叉评测。行是训练领域，列是评测领域。下表只展示三个领域的假设结果，箭头表示相对 SFT 的变化。</div>
-<div class="body"><div class="steps"><div><b>① 同一份 SFT 模型</b><span>复制七份，保留未做 RL 的基线</span></div><i>→</i><div><b>② 每份只练一个领域</b><span>统一训练预算，分别保存七个模型</span></div><i>→</i><div><b>③ 每个模型测七个领域</b><span>用同一套留出题，逐列与基线比较</span></div></div><div class="tbl num influence"><table><thead><tr><th>单领域 RL 分支</th><th>测车控</th><th>测产品问答</th><th>测导航</th></tr></thead><tbody><tr><td>只练车控</td><td><span class="signal up">↑ 提升</span></td><td><span class="signal down">↓ 下降</span></td><td><span class="signal flat">≈ 持平</span></td></tr><tr><td>只练产品问答</td><td><span class="signal flat">≈ 持平</span></td><td><span class="signal up">↑ 提升</span></td><td><span class="signal flat">≈ 持平</span></td></tr><tr><td>只练导航</td><td><span class="signal flat">≈ 持平</span></td><td><span class="signal flat">≈ 持平</span></td><td><span class="signal up">↑ 提升</span></td></tr></tbody></table></div></div>
-<div class="takeaway"><span>读表</span><div>先确认车控本身有提升，再看同一行的产品问答。若后者下降，就要验证先练车控、再补产品问答能否修复。</div></div>
-<aside hidden><div class="clockline">18:16 – 19:41　·　85 秒</div><div class="promptline">先说明箭头是假设结果，再横读车控行，反向看产品问答行</div><p>有了可信的奖励，就能开始试训。我想先回答一个问题。只把一个领域练好，其他领域会怎么样？</p><p>从同一份 SFT 模型开七个分支。车控分支只练车控，产品问答分支只练产品问答，其他领域也一样。统一更新预算，再用同一套留出请求，给每个模型都测七个领域。每个格子都和 SFT 模型在这一列的分数比。</p><p>这里是三个领域的假设结果。第一行，只练车控，车控提高，导航基本不变，产品问答却下降。可能出现的情况是，用户问座椅加热怎么开，助手直接动手了。</p><p>再看第二行，只练产品问答以后，车控仍然稳定。这两个方向的影响不一样，给训练顺序提供了线索。七个分支只用来判断影响，最后交付的仍是一个统一模型。</p></aside></section><section class="slide topic training-plan" data-title="如何确定训练顺序">
+<h1 class="title">多阶段 RL，<em>到底该先练哪个领域？</em></h1>
+<div class="sub">七个领域各练一次，就有 <strong>7! = 5,040</strong> 种顺序。逐一跑完整流程成本太高，可以先用单领域试训筛选。</div>
+<div class="body">
+<div class="probe-flow" aria-label="低成本顺序验证方案"><div><b>同一份 SFT 基线</b><p>在七个领域测基线，再复制七个分支。</p></div><div><b>每个分支只练一个领域</b><p>使用相同的 RL 更新预算，独立试训。</p></div><div><b>每个分支都测七个领域</b><p>用同一套留出题，逐领域与基线比较。</p></div></div>
+<div class="probe-caption"><h2>7 × 7 交叉评测</h2><p>节选三个领域的假设结果 · 箭头表示相对 SFT 基线的变化</p></div>
+<div class="tbl probe-matrix"><table><thead><tr><th>训练分支</th><th>测车控</th><th>测产品问答</th><th>测导航</th></tr></thead><tbody><tr><td>只练车控</td><td><span class="signal up">↑ 提升</span></td><td><span class="signal down">↓ 下降</span></td><td><span class="signal flat">≈ 持平</span></td></tr><tr><td>只练产品问答</td><td><span class="signal flat">≈ 持平</span></td><td><span class="signal up">↑ 提升</span></td><td><span class="signal flat">≈ 持平</span></td></tr><tr><td>只练导航</td><td><span class="signal flat">≈ 持平</span></td><td><span class="signal flat">≈ 持平</span></td><td><span class="signal up">↑ 提升</span></td></tr></tbody></table></div></div>
+<div class="takeaway"><span>优先验证</span><div>例中，车控训练拉低了产品问答，反向影响很小。先试“车控 → 产品问答”，回测两项能力，再与反向顺序对照。</div></div>
+<aside hidden><div class="clockline">18:16 – 20:06　·　110 秒</div><div class="promptline">先问顺序怎么定，再横读车控行，并与产品问答行对照</div><p>确定要做多阶段 RL 以后，接下来该先练哪个领域？假设七个领域各练一次，光是排列顺序就有五千零四十种。逐一跑完整流程代价太高。我们提出一个低成本筛选方案，先测各领域之间的影响，再挑少量顺序做串行验证。</p><p>保留同一份 SFT 模型作为基线，从它复制七个独立分支。每个分支只在一个领域做 RL，用相同的更新预算。训练后，每个分支都用同一套留出题评测全部七个领域。每个格子都跟原始 SFT 模型在该领域的成绩比。</p><p>表里是三个领域的假设结果。横着看第一行，只练车控后，车控上升，产品问答却下降。反过来，只练产品问答，车控持平。这种不对称给了我们一个可检验的顺序。</p><p>优先试先练车控，再练产品问答，看后一个阶段能否把问答补回来，同时保住车控。实际验证时再与反向顺序对照。单领域试训提供的是筛选线索，串行训练的最终结果还要回测。</p></aside></section><section class="slide topic transfer-map" data-title="如何确定训练顺序">
 <div class="kicker">4.3　第二步　多领域 RL　·　如何确定训练顺序</div><div class="source"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2603.19220#page=10">Cascade 2 · §4.1.1 ↗</a></div>
-<h1 class="title">双向稳定可以混训，<em>受损领域放到后面补训</em></h1>
-<div class="sub">Cascade 2 用减少领域间干扰来指导排序。小爱先用交叉评测筛选候选顺序，再从同一 SFT 起点验证。</div>
-<div class="body"><div class="tbl "><table><thead><tr><th>交叉评测的信号</th><th>候选训练顺序</th><th>需要再验证什么</th></tr></thead><tbody><tr><td>A、B 双向都持平</td><td>先后暂不设限，优先尝试混训</td><td>合并后两域都稳定，再按训练效率选方案</td></tr><tr><td>练 A 能带动 B，反向无损</td><td>先练 A，再看 B 还需不需要专项训练</td><td>B 的增益在不同样本和重复实验中是否稳定</td></tr><tr><td>练 A 让 B 下降，反向无损</td><td>先练 A，把 B 放在后面补训</td><td>B 能否回升，补训后 A 的收益还剩多少</td></tr><tr><td>A、B 相互损害</td><td>对比两种顺序和混训，检查奖励冲突</td><td>补训时回放易退化样本，并复测关键错误</td></tr></tbody></table></div><div class="eq">“持平”指变化落在预先约定的波动范围内。只测 A 对 B 的影响，无法判断 B 对 A 的影响。</div></div>
-<div class="takeaway"><span>建议</span><div>单领域试训只能提示可能的影响。正式训练要比较不同顺序，逐阶段保存模型并复测全部领域。</div></div>
-<aside hidden><div class="clockline">19:41 – 21:04　·　83 秒</div><div class="promptline">从双向持平讲到双向冲突</div><p>英伟达给我们的启发是，安排顺序要看领域之间的干扰。上一页的七个分支，是小爱准备用来找出干扰的办法。</p><p>如果练 A 对 B 没什么影响，练 B 对 A 也一样，顺序就比较自由。可以先试混训。这里的持平要根据重复评测的波动来判断。如果练 A 还能帮助 B，就优先练 A，再看 B 还需不需要专项训练。</p><p>最值得注意的是第三行。练 A 会让 B 掉分，反过来却没影响。那就先练 A，再练 B。如果前面已经练过 B，就安排一次补训，补完把两边都测一遍。</p><p>如果两个方向都掉，换个顺序很可能只是换一个领域吃亏。这时得回头查奖励有没有冲突，再比较两种顺序、混合训练和旧样本回放。</p></aside></section><section class="slide topic training-plan" data-title="车控与产品问答对照实验">
-<div class="kicker">4.3　第二步　多领域 RL　·　车控与产品问答对照实验</div>
-<h1 class="title">先练车控再补问答，<em>能否两边都保住？</em></h1>
-<div class="sub">沿用前面的假设。三组从同一 SFT 模型重新开始。若补问答后车控回退，再加一组回放早期车控请求的实验。</div>
-<div class="body"><div class="stack"><div class="stack-bar"><button class="tab">训练顺序对照</button><button class="tab">混训效率与分批</button></div><div class="panels"><div class="panel"><div class="steps"><div><b>① 车控先练</b><span>提高指令执行成功率</span></div><i>→</i><div><b>② 产品问答后练</b><span>修复把“怎么开”当成“帮我开”的错误</span></div><i>→</i><div><b>③ 两边一起复测</b><span>咨询不误执行，控制指令不漏执行</span></div></div><div class="tbl "><table><thead><tr><th>同样的训练样本与总更新预算</th><th>对照组怎么安排</th><th>要回答的问题</th></tr></thead><tbody><tr><td>A　混合训练</td><td>车控与产品问答交替采样</td><td>一起练能否同时学好？</td></tr><tr><td>B　车控 → 产品问答</td><td>先练执行，再补问答</td><td>问方法时的误操作能否减少？</td></tr><tr><td>C　产品问答 → 车控</td><td>调换前后顺序</td><td>最后练车控是否又引发误操作？</td></tr></tbody></table></div></div><div class="panel"><div class="tbl "><table><thead><tr><th>任务举例</th><th>主要耗时在哪里</th><th>建议怎样组批</th></tr></thead><tbody><tr><td>路由、车控、播放、提醒</td><td>输出短，工具和参数可用规则快速核验</td><td>长度和判分耗时相近时，跨场景放在同一批</td></tr><tr><td>常识解释、产品使用说明</td><td>回答较长，可能还需模型逐条核对依据</td><td>按输出长度分组，长回答单独成批</td></tr><tr><td>联网问答、真实接口查询</td><td>回答可能很短，但检索和验证耗时波动大</td><td>记录外部等待时间，慢任务单独调度</td></tr><tr><td>多轮追问与消歧</td><td>每轮都短，整段对话可能多次调用工具</td><td>按整段对话的输出长度和工具轮次分组</td></tr></tbody></table></div><div class="row lesson"><article class="card"><h3>先测分布</h3><p>按任务记录整段输出的 token 数、工具等待和奖励验证耗时，比较中位数与 P95。</p></article><article class="card"><h3>再做对照</h3><p>固定样本组成和硬件，对比两种组批方式下每小时可用于更新的轨迹数和各项能力得分。</p></article></div></div></div></div></div>
-<div class="takeaway"><span>建议</span><div>先比较误执行率、漏执行率和两域任务成功率。效果接近时，再按生成长度和验证耗时分批，比较每小时有效训练量。</div></div>
-<aside hidden><div class="clockline">21:04 – 22:30　·　86 秒</div><div class="promptline">讲完三组对照后，切到“混训效率与分批”</div><p>沿用刚才的假设，练车控影响产品问答，反过来影响很小。先练车控再补问答，真的更好吗？</p><p>从同一份 SFT 模型重新开始。第一组把车控和产品问答交错着练，第二组先车控后问答，第三组反过来。样本、奖励规则和总更新预算都保持一致。</p><p>评测时看两种错误。问方法时，助手有没有直接动手？要求操作时，它会不会只给说明？如果补完问答，咨询时的误操作少了，真正的控制任务也没受损，我们才有理由选这个顺序。</p><p>再看训练效率。两种任务可以一起学，但放在同一批里，短任务可能一直等着长任务。联网问答有时候最终只有一句话，检索和判分却都很慢。所以还要分别统计生成长度、工具等待和验证耗时。固定各类任务比例，质量接近时，选择每小时能提供更多有效样本的组批方式。</p></aside></section><section class="slide topic training-plan" data-part="第三步　MOPD" data-title="多领域在线策略蒸馏">
+<h1 class="title">双向持平时顺序较灵活，<em>受损领域放到后面补训</em></h1>
+<div class="sub">A、B 代表两个领域。沿箭头读：起点是单独训练的领域，终点是被评测的领域。箭头上的文字表示相对 SFT 基线的变化。</div>
+<div class="body transfer-cases"><article class="transfer-case"><h2>双向持平</h2><svg class="transfer-graph" viewBox="0 0 368 180" role="img" aria-labelledby="transfer-title-0"><title id="transfer-title-0">单练 A 时 B 持平，单练 B 时 A 持平</title>
+<circle cx="50" cy="90" r="37"/><circle cx="318" cy="90" r="37"/>
+<text class="domain" x="50" y="103">A</text><text class="domain" x="318" y="103">B</text>
+<g fill="#516573"><text x="184" y="60">持平</text><path d="M89 73 H278" stroke="#516573" stroke-width="4"/><path d="M278 73 l-12 -7 v14 z"/></g><g fill="#516573"><text x="184" y="140">持平</text><path d="M279 107 H90" stroke="#516573" stroke-width="4"/><path d="M90 107 l12 -7 v14 z"/></g></svg><div class="transfer-action"><h3>先练 A 或 B 都可以</h3><p>两个方向的变化都在波动范围内，可按训练安排决定先后。</p></div></article><article class="transfer-case"><h2>单向迁移</h2><svg class="transfer-graph" viewBox="0 0 368 180" role="img" aria-labelledby="transfer-title-1"><title id="transfer-title-1">单练 A 时 B 提升，单练 B 时 A 无损</title>
+<circle cx="50" cy="90" r="37"/><circle cx="318" cy="90" r="37"/>
+<text class="domain" x="50" y="103">A</text><text class="domain" x="318" y="103">B</text>
+<g fill="#16705c"><text x="184" y="60">提升</text><path d="M89 73 H278" stroke="#16705c" stroke-width="4"/><path d="M278 73 l-12 -7 v14 z"/></g><g fill="#516573"><text x="184" y="140">无损</text><path d="M279 107 H90" stroke="#516573" stroke-width="4"/><path d="M90 107 l12 -7 v14 z"/></g></svg><div class="transfer-action"><h3>先练 A，再评估 B</h3><p>换一批留出题重复评测。若 B 的增益稳定，再决定是否专项训练。</p></div></article><article class="transfer-case"><h2>单向干扰</h2><svg class="transfer-graph" viewBox="0 0 368 180" role="img" aria-labelledby="transfer-title-2"><title id="transfer-title-2">单练 A 时 B 下降，单练 B 时 A 无损</title>
+<circle cx="50" cy="90" r="37"/><circle cx="318" cy="90" r="37"/>
+<text class="domain" x="50" y="103">A</text><text class="domain" x="318" y="103">B</text>
+<g fill="#a04625"><text x="184" y="60">下降</text><path d="M89 73 H278" stroke="#a04625" stroke-width="4"/><path d="M278 73 l-12 -7 v14 z"/></g><g fill="#516573"><text x="184" y="140">无损</text><path d="M279 107 H90" stroke="#516573" stroke-width="4"/><path d="M90 107 l12 -7 v14 z"/></g></svg><div class="transfer-action"><h3>先练 A，再补 B</h3><p>补训后同时看两项：B 恢复多少，A 保住多少。</p></div></article><article class="transfer-case"><h2>双向干扰</h2><svg class="transfer-graph" viewBox="0 0 368 180" role="img" aria-labelledby="transfer-title-3"><title id="transfer-title-3">单练 A 时 B 下降，单练 B 时 A 下降</title>
+<circle cx="50" cy="90" r="37"/><circle cx="318" cy="90" r="37"/>
+<text class="domain" x="50" y="103">A</text><text class="domain" x="318" y="103">B</text>
+<g fill="#a04625"><text x="184" y="60">下降</text><path d="M89 73 H278" stroke="#a04625" stroke-width="4"/><path d="M278 73 l-12 -7 v14 z"/></g><g fill="#a04625"><text x="184" y="140">下降</text><path d="M279 107 H90" stroke="#a04625" stroke-width="4"/><path d="M90 107 l12 -7 v14 z"/></g></svg><div class="transfer-action"><h3>对照两种顺序与混训</h3><p>检查奖励冲突。补训时可回放易退化样本，再复测关键错误。</p></div></article></div>
+<div class="takeaway"><span>验证顺序</span><div>双向都要测。“持平”以预设波动范围为准。候选方案从同一 SFT 起点出发，每阶段保存模型并回测全部领域。</div></div>
+<aside hidden><div class="clockline">20:06 – 22:04　·　118 秒</div><div class="promptline">先读 A 指向 B 的箭头，再读反向箭头，最后看下方的候选方案</div><p>英伟达给我们的启发是，安排顺序要看领域之间的干扰。上一页的七个分支，是小爱准备用来找出干扰的办法。</p><p>如果单练 A 时 B 持平，单练 B 时 A 也持平，说明两者的训练顺序较灵活。先练 A 或先练 B 都可以，按实际安排选择即可。这里的持平要根据重复评测的波动来判断。如果练 A 还能帮助 B，就优先练 A，再看 B 还需不需要专项训练。</p><p>看第三幅图里的单向干扰。练 A 会让 B 掉分，反过来却没影响。那就先练 A，再练 B。如果前面已经练过 B，就安排一次补训，补完把两边都测一遍。</p><p>如果两个方向都掉，换个顺序很可能只是换一个领域吃亏。这时得回头查奖励有没有冲突，再比较两种顺序、混合训练和旧样本回放。</p></aside></section><section class="slide topic training-plan mopd-plan" data-part="第三步　MOPD" data-title="多领域在线策略蒸馏">
 <div class="kicker">4.4　第三步　MOPD　·　多领域在线策略蒸馏</div><div class="source"><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2603.19220#page=14">Cascade 2 · §4.4 · Fig. 3c ↗</a></div>
-<h1 class="title">把 MOPD 作为最后一步，<em>恢复并提升旧能力</em></h1>
-<div class="sub">小爱把蒸馏列为多领域 RL 后的必做环节。Cascade 2 将 MOPD 放在训练中段，之后还继续做偏好对齐和专项 RL。</div>
-<div class="body"><div class="steps"><div><b>① 按领域选教师</b><span>从 SFT 和 RL 历史检查点中，按验证集表现选教师</span></div><i>→</i><div><b>② 最终 RL 模型做学生</b><span>混合各领域请求，由学生自己生成回答或工具调用</span></div><i>→</i><div><b>③ 教师逐 token 指导</b><span>各领域教师评价学生生成的内容，用反向 KL 更新学生</span></div></div><div class="tbl "><table><thead><tr><th>同一套独立评测集</th><th>比较对象</th><th>要验证的结果</th></tr></thead><tbody><tr><td>回补旧能力</td><td>MOPD 后与蒸馏前的 RL 模型比较</td><td>产品问答误执行率下降，车控仍能正确执行</td></tr><tr><td>恢复或超过历史最好成绩</td><td>与各领域选出的历史最佳检查点比较</td><td>逐域检查是否追平，稳定超出波动范围才算突破</td></tr><tr><td>检查副作用</td><td>复测七个领域和五项能力</td><td>确认没有用过度追问、不必要的交接换取更少误操作</td></tr></tbody></table></div></div>
-<div class="takeaway"><span>论文观察</span><div>Cascade 2 数学实验中，MOPD 约 30 步恢复到教师水平。小爱能否超过历史最佳，要看各领域的独立评测。</div></div>
-<aside hidden><div class="clockline">22:30 – 24:18　·　108 秒</div><div class="promptline">先讲教师与学生，再看蒸馏前和历史最佳两个参照</div><p>第三步，多领域在线策略蒸馏，也就是 MOPD，我们把它列为必做环节。前面为什么要保存每个阶段的模型？因为车控最好的模型、问答最好的模型，很可能出现在不同时间。</p><p>先用验证集选老师。产品问答可能在补训后最好，车控可能在更早的时候最好。通用问答甚至可能在 SFT 结束时就已经很好。学生则选最后一轮强化学习结束时的统一模型。</p><p>接着混合各领域请求，让学生自己作答。产品问答的老师指导咨询，车控的老师指导工具调用。在学生实际写出的每一步，比较老师和学生对这一步给出的概率。即使几次回答最终都被判为成功，过程中的选择仍然可能提供学习信号。</p><p>最后在独立测试集上比两次。跟蒸馏前比，问答回升了多少？跟历史最好的版本比，是还差一点，已经追平，还是稳定超过了？同时还要检查车控有没有回退。</p><p>论文里，数学能力大约三十步就恢复到教师水平。作者之后还继续做其他训练。小爱把蒸馏放在最后，能否超过过去的最好成绩，要看实测结果。</p></aside></section><section class="slide cover end" data-title="讨论与参考资料">
+<h1 class="title">各阶段留好教师，<em>用 MOPD 补回旧能力</em></h1>
+<div class="sub">小爱计划每完成一个领域的 RL，就保存该阶段的检查点。全部 RL 结束后，再用这些教师指导最终模型。</div>
+<div class="body mopd-layout">
+  <figure class="mopd-chart">
+    <figcaption><h2>产品问答能力如何变化</h2><span>趋势示意，非实测数据</span></figcaption>
+    <svg viewBox="0 0 1070 410" role="img" aria-label="产品问答训练结束时保存教师。后续领域 RL 可能使问答能力略有回落。末尾蒸馏有望恢复问答能力，甚至超过问答教师。">
+      <rect x="655" y="16" width="386" height="320" rx="12" fill="#234d5c"/>
+      <path class="mopd-baseline" d="M270 142H1012"/>
+      <path class="mopd-guide" d="M270 155V328 M655 215V328 M980 107V328"/>
+      <path class="mopd-rl-curve" d="M42 277C126 266 167 147 270 142S507 195 655 200"/>
+      <path class="mopd-recovery" d="M655 200C756 200 784 162 845 142"/>
+      <path class="mopd-possible" d="M845 142Q917 116 980 87"/>
+      <circle cx="270" cy="142" r="9" class="mopd-point"/><circle cx="655" cy="200" r="9" class="mopd-point"/>
+      <circle cx="980" cy="87" r="9" fill="#ffad72"/>
+      <g class="mopd-annotations">
+        <text x="270" y="108" text-anchor="middle">保存问答教师</text>
+        <text x="630" y="252" text-anchor="end">问答能力略有回落</text>
+        <text class="mopd-end" x="990" y="57" text-anchor="end">有望超过教师</text>
+        <text class="mopd-ref" x="1008" y="173" text-anchor="end">教师水平</text>
+      </g>
+      <path d="M42 334H1026" stroke="#67838c" stroke-width="2"/><path d="m1017 328 10 6-10 6" stroke="#94a9ae" stroke-width="2" fill="none"/>
+      <g class="mopd-phase" text-anchor="middle"><text x="158" y="379">产品问答 RL</text><text x="470" y="379">后续领域 RL</text><text x="848" y="379">末尾 MOPD</text></g>
+    </svg>
+  </figure>
+  <div class="mopd-method">
+    <section><p class="mopd-timing">各阶段 RL 结束时</p><h2>保存该领域的教师</h2><p>趁后续训练还没影响当前能力，保存检查点，并用该领域验证集确认表现。</p></section>
+    <section><p class="mopd-timing">全部 RL 结束后</p><h2>让最终模型当学生</h2><p>学生在混合请求上作答，各领域教师在自己的领域逐 token 指导学生。</p></section>
+  </div>
+</div>
+<div class="takeaway"><span>如何验证</span><div>在同一套独立评测集上，先与蒸馏前的学生比较，看旧能力恢复了多少。再与对应教师比较，看优势能否稳定超出评测波动。</div></div>
+<aside hidden><div class="clockline">22:04 – 24:18　·　134 秒</div><div class="promptline">先讲教师与学生，再看蒸馏前和历史最佳两个参照</div><p>第三步，多领域在线策略蒸馏，也就是 MOPD，我们把它列为必做环节。前面为什么要保存每个阶段的模型？因为车控最好的模型、问答最好的模型，很可能出现在不同时间。</p><p>先用验证集选老师。产品问答可能在补训后最好，车控可能在更早的时候最好。通用问答甚至可能在 SFT 结束时就已经很好。学生则选最后一轮强化学习结束时的统一模型。</p><p>接着混合各领域请求，让学生自己作答。产品问答的老师指导咨询，车控的老师指导工具调用。在学生实际写出的每一步，比较老师和学生对这一步给出的概率。即使几次回答最终都被判为成功，过程中的选择仍然可能提供学习信号。</p><p>最后在独立测试集上比两次。跟蒸馏前比，问答回升了多少？跟历史最好的版本比，是还差一点，已经追平，还是稳定超过了？同时还要检查车控有没有回退。</p><p>论文里，数学能力大约三十步就恢复到教师水平。作者之后还继续做其他训练。小爱把蒸馏放在最后，能否超过过去的最好成绩，要看实测结果。</p></aside></section><section class="slide cover end" data-title="讨论与参考资料">
 <div class="cv-top"><span class="cv-brand">DISCUSSION</span><span class="darwin-brand">Darwin Agent Team<img src="media/darwin-agent-team.png" alt="" width="72" height="72"></span></div>
 <div class="cv-main"><h1>用评测决定顺序，<br><span class="cv-acc">用蒸馏恢复能力</span></h1><p class="cv-sub">小爱的三步训练方案</p>
 <ol><li>多领域 SFT　去重消除冲突，按难度和长度排课。</li><li>多领域 RL　先校准裁判，再交叉评测、安排补训。</li><li>MOPD　恢复旧能力，逐域对照历史最佳成绩。</li></ol></div><div class="refs"><a href="https://arxiv.org/pdf/2505.16400" target="_blank" rel="noopener">AceReason · 2025.05 ↗</a><a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade · 2025.12 ↗</a><a href="https://arxiv.org/pdf/2603.19220" target="_blank" rel="noopener">Cascade 2 · 2026.03 ↗</a><a href="#slide-3">返回目录 ↑</a></div>
