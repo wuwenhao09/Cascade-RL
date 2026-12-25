@@ -51,32 +51,63 @@
 </div></div>
 <aside hidden><div class="clockline">01:00 – 01:06　·　6 秒</div><div class="promptline">按顺序指向三个主题</div><p>先看数据，再看验证耗时，最后看纯 SFT 的训练方式。</p></aside>
 </section>
-<section class="slide topic mixing-detail" data-title="数据 · 领域分布与答案冲突">
+<section class="slide topic conflict-slide" data-title="数据 · 领域分布与答案冲突">
 <div class="kicker">为什么多领域混合训练会失败？</div><h1 class="title">1. 数据：<em>领域分布与答案冲突</em></h1>
-<div class="body data-blocks"><article class="card"><h3>1.1　领域分布不同，练强 A 可能损失 B</h3>
-<p>车控指令往往只需一次简短的工具调用，重点是选对工具、填准参数。产品问答可能要分步解释，输出更长，重点是说清操作方法。</p>
-<p>假设强化车控后，模型把“座椅加热怎么开？”也当成执行指令。此时车控成功率可能上升，产品问答的误操作也可能增多。 <a href="#slide-28">交叉评测示例 · P28</a></p></article>
-<article class="card"><h3>1.2　相近的 prompt，标注可能互相矛盾</h3>
-<p>用户要求“用一句话告诉我，怎么打开座椅加热？”指令样本鼓励简答。若偏好样本给分步长答更高分，同一请求就给了模型相反的学习信号。 <a href="#slide-25">跨集去重示例 · P25</a></p></article></div>
+<div class="body conflict-layout">
+  <article class="conflict-domain">
+    <header><span>1.1　领域分布</span><h2>执行指令，还是解释操作？</h2></header>
+    <div class="conflict-pair">
+      <div><h3>车控指令</h3><blockquote>“打开座椅加热。”</blockquote><p>调用一次工具，选对工具、填准参数。</p></div>
+      <div><h3>产品问答</h3><blockquote>“座椅加热怎么开？”</blockquote><p>解释操作方法，必要时分步回答。</p></div>
+    </div>
+    <footer><p>强化车控后，执行成功率可能上升，但模型也可能把问法误当成指令，直接开启加热。</p></footer>
+  </article>
+  <article class="conflict-labels">
+    <header><span>1.2　标注冲突</span><h2>同一请求，该答多长？</h2></header>
+    <div class="conflict-request"><blockquote>“用<em>一句话</em>告诉我，<br>怎么打开座椅加热？”</blockquote></div>
+    <dl><div><dt>指令样本</dt><dd>鼓励一句话简答</dd></div><div><dt>偏好样本</dt><dd>可能给分步长答更高分</dd></div></dl>
+    <footer><p>如果两种标注各自偏好不同的长度，模型就会从同一请求中学到相反的回答偏好。</p></footer>
+  </article>
+</div>
 <aside hidden><div class="clockline">01:06 – 01:32　·　26 秒</div><div class="promptline">先讲车控与问答需要什么能力，再看同一请求的两种标注</div><p>数据有两层问题。车控常用一条短调用，产品问答要解释步骤。车控练强了，用户只是问“怎么开”，模型也可能直接动手，问答反而退步。再看同一条请求：用户明明要一句话，指令样本奖励简答，偏好标注却更喜欢长答。这时连应该学哪个答案都不一致。</p></aside>
 </section>
-<section class="slide topic mixing-detail" data-title="验证耗时与评分分歧">
-<div class="kicker">为什么多领域混合训练会失败？</div><div class="source"><a href="#slide-18">AceReason 验证成本 · P18</a></div>
+<section class="slide topic conflict-slide" data-title="验证耗时与评分分歧">
+<div class="kicker">为什么多领域混合训练会失败？</div>
 <h1 class="title">2. 验证：<em>耗时有快慢，评分也会有分歧</em></h1>
-<div class="body data-blocks"><article class="card"><h3>2.1　同步 batch 要等最慢的验证器</h3>
-<p>AceReason 验证 1,024 条数学答案用了 <strong>3.9 秒</strong>，验证同样多的代码答案用了 <strong>552.4 秒</strong>。如果两类样本在同一批同步更新，数学题先验完，整批仍要等代码测试结束。</p></article>
-<article class="card"><h3>2.2　聊天场景中，验证器可能给出相反的排序</h3>
-<p>用户问“这段开头怎么改？”　A 直接说：“删掉第一句，从例子讲起。”　B 先夸一句：“你很会讲故事！删掉第一句，从例子讲起。”</p>
-<p>两条回复给了相同的修改建议。偏好直截了当的裁判可能选 A，偏好先赞美再提意见的裁判可能选 B。若没有用户的偏好信息，训练就可能收到相反的奖励信号。</p></article></div>
+<div class="body conflict-layout verifier-layout">
+  <article class="conflict-domain">
+    <header><span>2.1　验证耗时</span><h2>同一批更新，要等最慢的一项</h2></header>
+    <figure class="verifier-times">
+      <figcaption>AceReason 验证耗时 · 每类 1,024 条答案</figcaption>
+      <div class="verifier-time"><div><b>数学</b><strong>3.9 <small>秒</small></strong></div><div class="verifier-track" aria-hidden="true"><i></i></div></div>
+      <div class="verifier-time"><div><b>代码</b><strong>552.4 <small>秒</small></strong></div><div class="verifier-track" aria-hidden="true"><i></i></div></div>
+    </figure>
+    <footer><p>数学答案几秒就能验完。如果同批同步更新，仍要等代码测试跑完。</p><a href="#slide-18">AceReason 验证成本 · P18 <span aria-hidden="true">→</span></a></footer>
+  </article>
+  <article class="conflict-labels">
+    <header><span>2.2　评分分歧</span><h2>同一句建议，裁判可能选谁？</h2></header>
+    <div class="verifier-chat"><blockquote>“这段开头怎么改？”</blockquote>
+      <dl class="verifier-answers"><div><dt>A</dt><dd>删掉第一句，从例子讲起。</dd></div><div><dt>B</dt><dd><em>你很会讲故事！</em>删掉第一句，从例子讲起。</dd></div></dl>
+    </div>
+    <footer><p>偏好直接回答的裁判可能选 <b>A</b>，重视鼓励的裁判可能选 <b>B</b>。缺少用户偏好时，奖励信号就可能相反。</p></footer>
+  </article>
+</div>
 <aside hidden><div class="clockline">01:32 – 01:49　·　17 秒</div><div class="promptline">先对比耗时，再对比两个聊天裁判的排序</div><p>数学约四秒，代码九分多钟，同批更新要等慢的。聊天还有另一层问题：同一句建议，直接说还是先夸一句？用户偏好不同，两个裁判可能给出相反的排序。</p></aside>
 </section>
-<section class="slide topic mixing-detail" data-title="训练方式 · 纯 SFT 的离策略局限">
+<section class="slide topic conflict-slide" data-title="训练方式 · 纯 SFT 的离策略局限">
 <div class="kicker">为什么多领域混合训练会失败？</div><div class="source"><a href="#slide-26">厨房灯示范 · P26</a></div>
 <h1 class="title">3. 训练方式：<em>纯 SFT 沿固定示范学习</em></h1>
-<div class="sub">纯监督微调（SFT）是离策略（off-policy）学习。训练时给定示范的前文，模型学习下一步；使用时，前文也包含模型自己做过的选择。</div>
-<div class="body"><div class="row grow"><article class="card"><h3>示范里怎么关灯？</h3><p>用户说“关厨房灯”。工具返回吸顶灯和灯带，示范先问“关哪盏？”，等用户选灯带后，再调用工具关闭灯带。</p></article>
-<article class="card"><h3>模型自己走错一步呢？</h3><p>假设模型跳过追问，直接关了吸顶灯，用户纠正“我说的是灯带”。若示范只覆盖正确流程，模型就缺少从这一步恢复的练习。</p></article></div>
-<div class="takeaway"><span>泛化局限</span><div>多个领域的正确示范即使都见过，模型自己造成的新情形仍可能落在示范之外。</div></div></div>
+<p class="sub">纯监督微调（SFT）从给定的示范前文学习下一步，属于离策略学习（off-policy）。</p>
+<div class="body lamp-layout">
+  <div class="lamp-diagram">
+    <div class="lamp-start"><h2>用户请求</h2><blockquote>“关厨房灯。”</blockquote><p>工具返回两盏灯</p><ul><li>吸顶灯</li><li>灯带</li></ul></div>
+    <div class="lamp-paths">
+      <article><h2>示范中的对话</h2><ol><li><span>助手追问</span><b>“关哪盏？”</b></li><li><span>用户选择</span><b>“灯带。”</b></li><li><span>工具执行</span><b>关闭灯带</b></li></ol></article>
+      <article><h2>模型跳过追问时</h2><ol><li><span>直接执行</span><b>误关吸顶灯</b></li><li><span>用户纠正</span><b>“我说的是灯带。”</b></li><li><span>示范未覆盖</span><b>接下来怎么纠错？</b></li></ol></article>
+    </div>
+  </div>
+  <div class="lamp-lesson"><h2>泛化局限</h2><p>即使见过多个领域的正确示范，模型也可能走到示范之外。只练过正确流程，就缺少出错后恢复的练习。</p></div>
+</div>
 <aside hidden><div class="clockline">01:49 – 02:10　·　21 秒</div><div class="promptline">顺着关灯示范讲一遍，再从模型跳过追问的那一步讲起</div><p>SFT 每一步都接着示范往下学。关灯的示范里，助手先问哪盏，再关灯带。可模型自己可能先关错了灯，用户才说“我指的是灯带”。正确示范没有经过这个局面，照着示范学会关灯，也可能没学会怎么纠错。</p></aside>
 </section>
 <section class="slide divider" data-title="第二节目录 · Cascade-RL 文章">
@@ -268,19 +299,33 @@
 <div class="takeaway"><span>要点</span><div>两代 Cascade 都在对话模板中列出可用工具。迁移到小爱时，先核对训练和线上使用的系统提示、工具定义与调用格式是否一致。</div></div>
 <aside hidden><div class="clockline">09:52 – 10:30　·　38 秒</div><div class="promptline">指右侧工具定义，再指左侧的模板示例</div><p>第一代 Cascade 在第二轮监督微调时，加入了约三十一万段工具对话。看左边的对话模板，系统消息列出了可用工具，模型要学会选工具、填参数，也要知道什么时候该直接回答。</p><p>对小爱，我们先拿同一句真实请求，把训练时和线上送给模型的输入并排放好。系统规则是否一致，工具参数有没有变，执行回执以什么格式返回，都要逐项核对。</p></aside>
 </section>
-<section class="slide topic" data-title="GRPO 与有效样本">
+<section class="slide topic grpo-slide" data-title="GRPO 与有效样本">
 <div class="kicker">3. 训练方法　·　GRPO 与有效样本</div>
 <div class="source"><a href="https://arxiv.org/pdf/2512.13607" target="_blank" rel="noopener">Cascade · §4.1.2 / Eq. 1 ↗</a></div>
-<h1 class="title">每批只更新一次，<em>哪些样本提供学习信号？</em></h1>
-<div class="sub">第一代 Cascade 使用严格 on-policy 的 GRPO，去掉 KL 与熵损失，按批内输出 token 数归一化。</div>
-<div class="body">
-<div class="eq">Aᵢ = ( rᵢ − mean(r) ) / ( std(r) + ε )</div><div class="tbl last"><table><thead><tr><th>同一请求的 8 次采样</th><th>结果奖励示意</th><th>组内差异</th><th>后续处理建议</th></tr></thead><tbody>
-<tr><td>全部正确</td><td>1　1　1　1　1　1　1　1</td><td>无</td><td>降低频率，定期复测</td></tr>
-<tr><td>全部错误</td><td>0　0　0　0　0　0　0　0</td><td>无</td><td>先检查输入、标注与工具知识</td></tr>
-<tr><td>有对有错</td><td>1　0　1　0　0　1　1　0</td><td>有</td><td>检查正确与错误轨迹从哪一步分叉</td></tr></tbody></table></div><div class="steps"><div><b>采样</b><span>同一输入，多个候选</span></div><i>→</i><div><b>验证</b><span>逐条计算任务奖励</span></div><i>→</i><div><b>归一化</b><span>比较组内相对优劣</span></div><i>→</i><div><b>更新</b><span>按有效 token 汇总</span></div></div>
+<h1 class="title">GRPO 的学习信号来自<em>同组回答的奖励差异</em></h1>
+<div class="sub">第一代 Cascade 用当前策略对同一请求采样多个回答。每批只更新一次，随后重新采样。</div>
+<div class="body grpo-layout">
+  <section class="grpo-sources">
+    <h2>谁给出奖励 <i>R</i>？</h2>
+    <dl>
+      <div><dt>规则</dt><dd>运行单元测试，按通过情况给分。</dd></div>
+      <div><dt>Verifier 模型</dt><dd>输入题目和候选解，由模型判断解答是否正确。</dd></div>
+      <div><dt>LLM as judge</dt><dd>给大模型一份评分标准，请它评价回答质量。</dd></div>
+    </dl>
+  </section>
+  <section class="grpo-groups">
+    <div class="grpo-example"><h2>同一请求的 8 次采样</h2><p>二元奖励示例，答对得 1 分，答错得 0 分。</p></div>
+    <div class="grpo-rows"><div class="grpo-sample"><strong>全部答对</strong><div class="grpo-marks"><span class="score-1">1</span><span class="score-1">1</span><span class="score-1">1</span><span class="score-1">1</span><span class="score-1">1</span><span class="score-1">1</span><span class="score-1">1</span><span class="score-1">1</span></div><b>优势均为 0</b></div>
+<div class="grpo-sample"><strong>全部答错</strong><div class="grpo-marks"><span class="score-0">0</span><span class="score-0">0</span><span class="score-0">0</span><span class="score-0">0</span><span class="score-0">0</span><span class="score-0">0</span><span class="score-0">0</span><span class="score-0">0</span></div><b>优势均为 0</b></div>
+<div class="grpo-sample"><strong>有对有错</strong><div class="grpo-marks"><span class="score-1">1</span><span class="score-0">0</span><span class="score-1">1</span><span class="score-0">0</span><span class="score-0">0</span><span class="score-1">1</span><span class="score-1">1</span><span class="score-0">0</span></div><b>优势有正有负</b></div></div>
+    <div class="grpo-formula" aria-label="第 i 个回答的优势等于它的奖励减去组内平均奖励，再除以组内奖励标准差加 ε">
+      <div class="grpo-equation"><i>A<sub>i</sub></i><span>=</span><span class="grpo-fraction"><span><i>R<sub>i</sub></i> − mean(<i>R</i>)</span><span>std(<i>R</i>) + ε</span></span></div>
+      <p>高于组内均分的回答获得正优势，低于均分的回答获得负优势。</p>
+    </div>
+  </section>
 </div>
-<div class="takeaway"><span>要点</span><div>组内所有回答同分时，优势项为零。检查历史任务回放效果时，要统计有奖励差异的请求占比。</div></div>
-<aside hidden><div class="clockline">10:30 – 11:21　·　51 秒</div><div class="promptline">依次指全对、全错、有对有错三行</div><p>这页公式只看分子就够了。对同一个请求，模型生成八个回答。每个回答的奖励减去这组的平均值，就能看出它比同组其他回答好多少。</p><p>八次都对，差值全是零。八次都错，也一样。最容易产生学习信号的是第三行，比如模型有时能认出两个同名联系人要先追问，有时却直接拨给第一个。</p><p>所以即使我们往训练里放回很多旧请求，如果这些请求每次都答对，按这套奖励算，它们能提供的保护作用也可能很有限。</p></aside>
+<div class="takeaway"><span>回放旧任务时</span><div>统计有多少请求能采到不同奖励的回答。即使回放了很多请求，整组同分的回答也无法提供相对优势信号。</div></div>
+<aside hidden><div class="clockline">10:30 – 11:21　·　51 秒</div><div class="promptline">先讲奖励来源，再对照三组采样结果</div><p>对同一个请求，模型生成八个回答。奖励可以来自规则、Verifier 模型或按标准打分的大模型。右图为了方便比较，采用答对一分、答错零分的规则。</p><p>八次都对，奖励减去组内均分，差值全是零，可以降低采样频率、定期复测。八次都错，差值也全是零，应检查输入、标注或模型缺少的工具知识。如果有对有错，就值得看两条轨迹从哪一步分开，例如模型有时会为同名联系人追问，有时却直接拨号。</p><p>第一代 Cascade 去掉 KL 与熵损失，按批内输出 token 数归一化。回放旧请求时，还要看有多少组产生了奖励差异。</p></aside>
 </section>
 
 
@@ -317,12 +362,19 @@
 </div>
 <div class="takeaway"><span>混训问题</span><div>怎样让多个领域的能力一起提升，同时保住已经学会的能力？</div></div>
 <aside hidden><div class="clockline">12:54 – 13:20　·　26 秒</div><div class="promptline">先指左栏的业务领域，再指右栏的交互能力</div><p>小爱既要能放歌、关灯、导航，也要能听懂用户中途改口，按要求切换方言和语气。IL mini 展示的是业务覆盖面，IL-chat 展示的是对话需要的能力。把这些任务放在一起训练，怎样让多个领域同时提升，又保住原有能力？</p></aside></section>
-<section class="slide topic" data-title="IL mini 也可以按能力划分">
+<section class="slide topic ability-compare" data-title="IL mini 也可以按能力划分">
 <div class="kicker">4.1　小爱多场景混合训练</div>
-<h1 class="title">IL mini 也可以<em>按能力划分</em></h1>
-<div class="sub">建议保留业务场景标签，再给样本标上完成请求所需的一项或多项能力。下面用智能家居和导航作对照。</div>
-<div class="body"><div class="tbl compact"><table><thead><tr><th>五项能力</th><th>模型要学会什么</th><th>智能家居</th><th>导航</th></tr></thead><tbody><tr><td>意图识别与路由</td><td>区分询问和执行</td><td>“怎么开灯？”要讲操作方法。“帮我开灯”要控制设备。</td><td>“怎么去机场？”要介绍路线。“开始导航”要启动导航。</td></tr><tr><td>通用知识问答</td><td>解释概念</td><td>“灯的色温是什么意思？”解释色温与冷暖光的关系。</td><td>“什么是途经点？”解释它和终点的区别。</td></tr><tr><td>工具调用</td><td>选择工具、填对参数</td><td>“把卧室灯调到三成亮。”选中卧室灯，将亮度设为 30%。</td><td>“去机场，避开收费路段。”将目的地和避收费偏好传给路线工具。</td></tr><tr><td>工具结果理解</td><td>根据返回状态作答</td><td>关灯指令返回“已受理”，先查设备状态，再确认灯是否已关。</td><td>地点搜索返回空列表，提示未找到。若查询超时，则说明查询未完成。</td></tr><tr><td>缺失信息追问与多候选消歧</td><td>补全信息、确认目标</td><td>两盏设备都叫“台灯”，追问“开卧室的，还是书房的？”</td><td>搜到两家“青禾书店”，追问“去人民路店，还是湖滨路店？”</td></tr></tbody></table></div></div>
-<div class="takeaway"><span>为什么要这样做？</span><div>上一个能力作为下一个能力的基础，训练之前的能力，也能对后面的能力有正向作用。</div></div>
+<h1 class="title">IL mini 的五项能力，<em>在家居和导航中怎么用？</em></h1>
+<div class="sub">给样本保留业务场景标签，再标出完成请求所需的一项或多项能力。</div>
+<div class="body ability-exhibit"><table class="ability-crosswalk" aria-label="五项能力在智能家居和导航场景中的对照">
+<colgroup><col class="ability-col"><col><col></colgroup>
+<thead><tr><th scope="col">能力与学习目标</th><th scope="col"><div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 15 13-11 13 11M7 13v14h18V13M13 27v-9h6v9"/></svg>智能家居</div></th><th scope="col"><div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 1 1 20 0Z"/><circle cx="16" cy="13" r="3.4"/></svg>导航</div></th></tr></thead>
+<tbody><tr><th scope="row"><strong>意图识别与路由</strong><span>区分询问和执行</span></th><td><strong>“怎么开灯？”或“帮我开灯”</strong><span>前者讲方法，后者调用设备。</span></td><td><strong>“怎么去机场？”或“开始导航”</strong><span>前者介绍路线，后者启动导航。</span></td></tr>
+<tr><th scope="row"><strong>通用知识问答</strong><span>解释概念</span></th><td><strong>“灯的色温是什么意思？”</strong><span>解释色温与冷暖光的关系。</span></td><td><strong>“什么是途经点？”</strong><span>说明沿途停靠点与终点的区别。</span></td></tr>
+<tr><th scope="row"><strong>工具调用</strong><span>选对工具，填对参数</span></th><td><strong>“把卧室灯调到三成亮。”</strong><span>选中卧室灯，把亮度设为 30%。</span></td><td><strong>“去机场，避开收费路段。”</strong><span>把目的地和避收费偏好传给路线工具。</span></td></tr>
+<tr><th scope="row"><strong>工具结果理解</strong><span>根据返回状态作答</span></th><td><strong>关灯指令返回“已受理”</strong><span>查询设备状态，再告诉用户灯是否已关。</span></td><td><strong>地点搜索返回空列表或超时</strong><span>空列表表示未找到，超时表示查询未完成。</span></td></tr>
+<tr><th scope="row"><strong>缺失信息追问与多候选消歧</strong><span>补全信息，确认目标</span></th><td><strong>两盏灯都叫“台灯”</strong><span>“开卧室的，还是书房的？”</span></td><td><strong>搜到两家“青禾书店”</strong><span>“去人民路店，还是湖滨路店？”</span></td></tr></tbody></table></div>
+<div class="ability-caption"><strong>能力如何衔接</strong><p>同一个开灯请求，可能先要识别执行意图，再问清是哪盏灯，才能把正确的设备 ID 传给工具。</p></div>
 <aside hidden><div class="clockline">13:20 – 14:24　·　64 秒</div><div class="promptline">横向读同一项能力的两个场景，再串起一次开灯请求</div><p>IL mini 可以按五项能力标数据。先看用户是问“怎么开灯”，还是要小爱开灯，这一步是意图识别与路由。如果用户问灯的色温是什么意思，就用通用知识问答来解释。要是用户让小爱开台灯，家里又有两盏同名台灯，就要先追问房间，再用设备 ID 调用工具。工具返回“已受理”，还得查状态，才能告诉用户灯亮了没有。导航也一样：搜到两家同名门店要追问，选定后再规划路线。同一条请求可以练到多项能力，同一项能力也可以在多个业务场景里回测。</p></aside></section>
 <section class="slide topic prompt-cleaning" data-part="第一步　多领域 SFT" data-title="数据清洗 · 区分意图与场景">
 <div class="kicker">4.2　第一步　多领域 SFT　·　数据清洗</div>
@@ -343,8 +395,23 @@
 <div class="kicker">4.2　第一步　多领域 SFT　·　示范数据的质量</div>
 <h1 class="title">先做多领域 SFT，<em>优先保证示范质量</em></h1>
 <div class="sub">七个领域共用一个起点。保留线上系统提示和工具协议，用完整对话示范回答、交接、执行与追问。</div>
-<div class="body"><div class="row grow"><div class="scene v2"><div><b>关掉厨房的灯</b><p>同一指令，四种情形</p></div></div><div class="col grow" style="flex:2.8"><div class="tbl "><table><thead><tr><th>查询结果或上下文</th><th>高质量示范</th><th>应剔除的错误示范</th></tr></thead><tbody><tr><td>仅有一盏，允许执行</td><td>直接关闭，核对设备状态</td><td>仍让用户选择，或未执行就报成功</td></tr><tr><td>吸顶灯和灯带，目标不明</td><td>先问哪盏，用户选灯带后只关灯带</td><td>默认关闭第一个，或问完就结束</td></tr><tr><td>两盏，用户补充“都关掉”</td><td>关闭两盏，分别确认结果</td><td>仍追问要关哪一盏</td></tr><tr><td>查询超时</td><td>按规则重试或说明暂时无法确认</td><td>把超时解读成没有设备</td></tr></tbody></table></div></div></div><div class="length-plan"><article><h3>IL mini · 按业务与能力取样</h3><p>问题和回答的长度差别不大，可将不同长度的示范放在一起训练。</p></article><article><h3>IL-chat · 可按上下文长度做两阶段 SFT</h3><p><b>① 短上下文</b>　用最近一两轮练接话与追问。<br><b>② 长上下文</b>　从第一阶段继续训练，用多轮历史练记忆与指代。</p></article></div><div class="eq">入库前核对用户意图、工具参数、真实回执与最终答复。去重后按任务模板划分训练集和评测集。</div></div>
-<div class="takeaway"><span>质量检查</span><div>工具样本回放核验状态，问答样本核对来源与时效，冲突标注先复审。保存 SFT 检查点和各领域基线分数。</div></div>
+<div class="body">
+  <div class="sft-cases">
+    <div class="scene v2"><div><p>同一指令，四种情形</p><b>“关掉厨房的灯”</b></div></div>
+    <div class="sft-examples">
+      <article><h2>只有一盏灯，允许执行</h2><p>关灯，再核对设备状态。</p><div><strong>错误示范</strong>让用户再选一次，或没关灯就报成功。</div></article>
+      <article><h2>有吸顶灯和灯带，目标不明</h2><p>先问关哪盏。选了灯带，就只关灯带。</p><div><strong>错误示范</strong>默认关第一盏，或问完就结束。</div></article>
+      <article><h2>有两盏灯，用户补充“都关掉”</h2><p>关闭两盏灯，分别确认结果。</p><div><strong>错误示范</strong>继续追问用户想关哪盏。</div></article>
+      <article><h2>设备查询超时</h2><p>按规则重试，或告诉用户暂时无法确认。</p><div><strong>错误示范</strong>告诉用户厨房里没有灯。</div></article>
+    </div>
+  </div>
+  <div class="length-plan">
+    <article><h3>IL mini <span>按业务与能力取样</span></h3><p>问答长度相近，可混合训练不同长度的示范。</p></article>
+    <article><h3>IL-chat <span>可按上下文长度分两阶段训练</span></h3>
+      <div class="sft-stages"><p><b>短上下文</b>用最近一两轮对话练接话与追问。</p><span aria-hidden="true">→</span><p><b>长上下文</b>接着训练，用多轮历史练记忆与指代。</p></div>
+    </article>
+  </div>
+</div>
 <aside hidden><div class="clockline">15:44 – 16:40　·　56 秒</div><div class="promptline">先对照关灯示范，再顺着 IL-chat 的两个阶段讲</div><p>先用高质量示范做多领域 SFT，保留线上系统提示和工具协议。以关厨房灯为例，只有一盏就直接关。有两盏时先追问。用户如果已经说了“都关掉”，就关两盏并分别核对结果。</p><p>再看训练安排。IL mini 的问题和回答长度差别不大，可以按业务和能力取样一起练。IL-chat 可以按模型回答前看得到的对话长度分两阶段训练。</p><p>第一阶段只用最近一两轮就能答好的样本，练好接话和追问。第二阶段从同一个检查点继续，加入需要回看多轮历史的样本，例如用户说“还是刚才那个”，要找回更早提过的对象。</p></aside></section><section class="slide topic prompt-cleaning" data-part="第二步　多领域 RL" data-title="奖励验证 · 操作结果与用户偏好">
 <div class="kicker">4.3　第二步　多领域 RL　·　奖励验证</div>
 <h1 class="title">工具操作看结果，<em>开放对话看用户偏好</em></h1>
